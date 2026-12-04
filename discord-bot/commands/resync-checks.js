@@ -2,6 +2,7 @@ const { SlashCommandBuilder, InteractionContextType } = require('discord.js');
 const db = require('../db.js');
 const archipelago = require('../archipelago.js');
 const { SLOT_NAMES, mapEmoji } = require('../slots.js');
+const { prioritizeForUser } = require('../players.js');
 
 module.exports = {
     // Logs in to the room, so it's refused while Archipelago is disabled
@@ -18,7 +19,7 @@ module.exports = {
 
     async autocomplete(interaction) {
         const focusedValue = interaction.options.getFocused().toLowerCase();
-        const filtered = SLOT_NAMES.filter(name => name.toLowerCase().includes(focusedValue));
+        const filtered = prioritizeForUser(SLOT_NAMES, interaction.user.id).filter(name => name.toLowerCase().includes(focusedValue));
         await interaction.respond(filtered.slice(0, 25).map(name => ({ name, value: name })));
     },
 

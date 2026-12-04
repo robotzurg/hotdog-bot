@@ -2,7 +2,7 @@ const { SlashCommandBuilder, InteractionContextType, ActionRowBuilder, ButtonBui
 const db = require('../db.js');
 const archipelago = require('../archipelago.js');
 const { SLOT_EMOTES, FLAG_EMOTES, itemEmote } = require('../slots.js');
-const { PLAYER_SLOTS } = require('../players.js');
+const { PLAYER_SLOTS, prioritizeForUser } = require('../players.js');
 
 const TIMEFRAMES = [
     { name: 'Last 15 minutes', value: '15m', ms: 15 * 60 * 1000 },
@@ -77,7 +77,7 @@ module.exports = {
             const filtered = [...groupSet].filter(g => g.toLowerCase().includes(query));
             await interaction.respond(filtered.slice(0, 25).map(n => ({ name: n, value: n })));
         } else {
-            const filtered = Object.keys(PLAYER_SLOTS).filter(n => n.toLowerCase().includes(query));
+            const filtered = prioritizeForUser(Object.keys(PLAYER_SLOTS), interaction.user.id).filter(n => n.toLowerCase().includes(query));
             await interaction.respond(filtered.slice(0, 25).map(n => ({ name: n, value: n })));
         }
     },

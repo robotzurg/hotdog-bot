@@ -1,29 +1,31 @@
 // Archipelago player configuration.
-// PLAYER_SLOTS is the authoritative list used by commands — update it when slots change.
+// PLAYER_SLOTS is the authoritative list used by commands - update it when slots change.
 // PLAYERS drives prefix-based helpers (getPlayerForSlot, getSlotsForPlayer).
 
 const PLAYER_SLOTS = {
-    'Av':     ['AvFlipwitch', 'AvFuni', 'AvGenshin', 'AvHat', 'AvOri'],
-    'Ethan':  ['Ethan-HK', 'Ethan-Mania', 'Ethan-Piku', 'Ethan-SMO', 'Ethan-TP'],
-    'HDW':    ['AllBingo', 'AllRepo'],
-    'iapg':   ['iapg-silk', 'iapg-smo', 'iapg-ucg'],
-    'Jeff':   ['Jeff-HEX', 'Jeff-RM', 'Jeff-SJ', 'Jeff-SMO', 'Jeff-UCG'],
-    'Nate':   ['NateCeleste', 'NateDoom', 'NateHat', 'NateTunic'],
-    'Vlad':   ['vlad-dice', 'vlad-frog', 'vlad-gta'],
-    'Xypod':  ['Xypod-CT', 'Xypod-DRG', 'Xypod-TN'],
-    'Yacob':  ['Yacob-BP', 'Yacob-FW', 'Yacob-LOR', 'Yacob-MIKU', 'Yacob-NW'],
+    'Aria':   ['AriaPortal'],
+    'Av':     ['AvBugsBunny', 'AvCowtastic', 'AvGenshin', 'AvJak&Daxter', 'AvToyStory', 'AvTy2'],
+    'Ethan':  ['Ethan-AC', 'Ethan-Bloons', 'Ethan-Bugsnax', 'Ethan-Crab', 'Ethan-Refunct', 'Ethan-WD'],
+    'HDW':    ['AllF1', 'AllQuest', 'AllRepo', 'AllWalk'],
+    'iapg':   ['iapg-bf', 'iapg-dkc2', 'iapg-wotw'],
+    'Jeff':   ['Jeff-LAND', 'Jeff-SJ', 'Jeff-SMG', 'Jeff-STAR', 'Jeff-TETRIS', 'Jeff-TT', 'JeffYacob-KTANE'],
+    'Nate':   ['NateBO3', 'NateChess', 'NateFih', 'NateMarble', 'NateSpire'],
+    'Vlad':   ['vlad-blue', 'vlad-ultra'],
+    'Yacob':  ['Yacob-BW', 'Yacob-DS2', 'Yacob-KH2', 'Yacob-SPIRE', 'Yacob-UCG', 'Yacob-YGO', 'JeffYacob-KTANE'],
 };
 
+// Order matters: getPlayerForSlot returns the first prefix match, so the shared
+// JeffYacob-KTANE slot resolves to Jeff.
 const PLAYERS = [
-    { name: 'Av',     prefix: 'Av'     },
-    { name: 'Ethan',  prefix: 'Ethan'  },
+    { name: 'Aria',   prefix: 'Aria',   discordId: '269546196723302409' },
+    { name: 'Av',     prefix: 'Av',     discordId: '156110247004471296' },
+    { name: 'Ethan',  prefix: 'Ethan',  discordId: '331821722594443274' },
     { name: 'HDW',    prefix: 'All'    },
-    { name: 'iapg',   prefix: 'iapg'   },
-    { name: 'Jeff',   prefix: 'Jeff'   },
-    { name: 'Nate',   prefix: 'Nate'   },
-    { name: 'Vlad',   prefix: 'vlad'   },
-    { name: 'Xypod',  prefix: 'Xypod'  },
-    { name: 'Yacob',  prefix: 'Yacob'  },
+    { name: 'iapg',   prefix: 'iapg',   discordId: '449314134387982347' },
+    { name: 'Jeff',   prefix: 'Jeff',   discordId: '122568101995872256' },
+    { name: 'Nate',   prefix: 'Nate',   discordId: '734123244868862052' },
+    { name: 'Vlad',   prefix: 'vlad',   discordId: '129721859783524352' },
+    { name: 'Yacob',  prefix: 'Yacob',  discordId: '143091697096720384' },
 ];
 
 const PLAYER_NAMES = PLAYERS.map(p => p.name);
@@ -38,4 +40,18 @@ function getSlotsForPlayer(playerName, slotNames) {
     return slotNames.filter(s => s.toLowerCase().startsWith(player.prefix.toLowerCase()));
 }
 
-module.exports = { PLAYER_SLOTS, PLAYERS, PLAYER_NAMES, getPlayerForSlot, getSlotsForPlayer };
+function getPlayerForUser(userId) {
+    return PLAYERS.find(p => p.discordId && p.discordId === userId) ?? null;
+}
+
+// Reorders an autocomplete list so entries belonging to the invoking user come first:
+// their own slots (per PLAYER_SLOTS) and their own player name. Everything else keeps
+// its original relative order. HDW ("All") has no discordId, so it is never prioritized.
+function prioritizeForUser(list, userId) {
+    const player = getPlayerForUser(userId);
+    if (!player) return list;
+    const own = new Set([player.name, ...(PLAYER_SLOTS[player.name] ?? [])]);
+    return [...list.filter(x => own.has(x)), ...list.filter(x => !own.has(x))];
+}
+
+module.exports = { PLAYER_SLOTS, PLAYERS, PLAYER_NAMES, getPlayerForSlot, getSlotsForPlayer, getPlayerForUser, prioritizeForUser };

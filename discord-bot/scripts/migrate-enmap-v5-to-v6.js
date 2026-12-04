@@ -68,4 +68,4 @@ if (mismatches > 0) {
 }
 
 console.log(`Done. Migrated ${totalMigrated} keys total, verified with 0 mismatches.`);
-console.log(`Keeping ${backupDbPath} as a safety net — delete it once you've confirmed the bot works correctly.`);
+console.log(`Keeping ${backupDbPath} as a safety net - delete it once you've confirmed the bot works correctly.`);

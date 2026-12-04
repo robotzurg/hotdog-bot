@@ -1,0 +1,414 @@
+Stardew Valley:
+  progression_balancing: disabled
+  accessibility: minimal
+  goal: community_center
+    # community_center: Complete the community center
+    # grandpa_evaluation: Get four candles on grandpa's shrine. You do not have to wait for Year3 to get evaluated
+    # bottom_of_the_mines: Reach the bottom of the local mineshaft
+    # cryptic_note: Complete the "Cryptic Note" quest, which is to reach level 100 in the Skull Cavern
+    # master_angler: Catch every fish. Adapts to Fishsanity
+    # complete_collection: Complete the museum's collection by donating all 95 minerals and artifacts
+    # full_house: Get married and have two children
+    # greatest_walnut_hunter: Find 130 Golden Walnuts. Pairs well with Walnutsanity. If chosen, exclude ginger island will be forced to false
+    # protector_of_the_valley: Complete the monster slayer goals. Adapts to Monstersanity
+    # full_shipment: Ship every item. Adapts to Shipsanity
+    # gourmet_chef: Cook every recipe. Adapts to Cooksanity
+    # craft_master: Craft every item
+    # legend: Earn 10 000 000g
+    # mystery_of_the_stardrops: Find every stardrop
+    # mad_hatter: Complete all your hatsanity locations. If hatsanity is disabled, will enable it on "Easy+Tailoring"
+    # ultimate_foodie: Eat every item
+    # allsanity: Complete every check in your slot
+    # perfection: Attain perfection in your world, based on how the vanilla game defines it, using the perfection tracker. This goal is extremely long. If chosen, exclude ginger island will be forced to false
+  farm_type: random
+    # standard
+    # riverland
+    # forest
+    # hill_top
+    # wilderness
+    # four_corners
+    # beach
+    # meadowlands
+  starting_money: random
+    # 0-50000: How much money to start with. The vanilla game starts you with 500, but having more can really streamline Archipelago
+    # vanilla: 500
+    # extra: 2000
+    # rich: 5000
+    # very rich: 20000
+    # filthy rich: 50000
+    # unlimited: Play with unlimited money
+  profit_margin: 200
+    # 25-400: Multiplier over all earned money in-game. When below 100, some crops are no longer profitable to grow.
+    # quarter: 25
+    # half: 50
+    # normal: 100
+    # double: 200
+    # triple: 300
+    # quadruple: 400
+  bundle_randomization: meme
+    # vanilla: The bundles in the Community Center will be the ones from the vanilla game (not remixed)
+    # thematic: The bundles are randomized while following their original theme. Summer Crops Bundle will contain random summer crops, etc
+    # remixed: The bundles are randomized thematically, but also every room picks their bundles from a larger selection of themes. Some are from the vanilla game's remixed bundles, many are brand new!
+    # remixed_anywhere: Same as Remixed, but the bundles are no longer linked to specific rooms. They can land anywhere!
+    # shuffled: The bundles are randomized with no regard for their individual themes or even rooms. Any bundle can contain any bundle item
+    # meme: Entirely custom-made set of joke bundles. Every bundle is a joke, pun, reference, or meta-humorous. These bundles have no regards for game balance, they only try to be funny.
+    # meme_easy: Meme bundles, but the ones that are particularly difficult are not included
+  bundle_price: very_cheap
+    # minimum: Every bundle only needs one single item to finish it
+    # very_cheap: Every bundle will require two fewer items (capped at 1 item) from their list of accepted items. For Vault bundles, it is a 2/5th discount on the amount
+    # cheap: Every bundle will require one fewer item (capped at 1 item) from their list of accepted items. For Vault bundles, it is a 1/5th discount on the amount
+    # normal: Every bundle will require the vanilla number of items. For Vault bundles, it is the vanilla amount
+    # expensive: Every bundle will require one extra item (capped at the number of possible items) from their list of accepted items. For Vault bundles, it is a 1/5th increase on the amount
+    # very_expensive: Every bundle will require 2 extra items
+    # maximum: Every bundle will require as many extra items as possible
+  bundle_per_room: three_extra # Change the number of bundles that will generate in each room of the community center!
+    # two_fewer: Every room will have two fewer bundles (total: 30 - 12 = 18)
+    # one_fewer: Every room will have one fewer bundle (total: 30 - 6 = 24)
+    # normal: Every room will the default number of bundles (6+6+6+5+4+3 = 30)
+    # one_extra: Every room will have one extra bundle (total: 30 + 6 = 36)
+    # two_extra: Every room will have two extra bundles (total: 30 + 12 = 42)
+    # three_extra: Every room will have three extra bundles (total: 30 + 18 = 48)
+    # four_extra: Every room will have four extra bundles (total: 30 + 24 = 54)
+  entrance_randomization: overworld # Randomize Entrances across the game
+    # disabled: Entrances are normal
+    # pelican_town: Entrances in the main Pelican Town map are shuffled with each other
+    # non_progression: Entrances to all of the areas that are always accessible without needing an archipelago unlock, will be shuffled with each other
+    # buildings: Every area that is "inside" can be shuffled with one another, included areas that are not immediately accessible
+    # overworld: Includes all outside transitions in additions to the buildings
+    # everywhere: Includes all transitions regardless of their nature. Even things such as minecarts, return scepter, etc.
+  entrance_randomization_behavior: ["Shuffle Farmhouse"] # Define extra behaviors for the Entrance Randomization, that will be applied to your chosen ER option.
+    # "Same Type": Entrances will try to randomize with others of the same type (ex: door with door)
+    # "Same Direction": Entrances will try to randomize with the same direction (if you are going left, you will exit towards the left) when possible.
+    # "Shuffle Farmhouse": Includes the farmhouse door but places it in a reasonable spot. This was the behavior in 7.x.x
+    # "Shuffle Farmhouse Anywhere": Includes the farmhouse door, and places it anywhere it fits. Could be terrible!
+    # "Decoupled": Every door is split, and both direction is considered an independent door. Entering a door, then leaving, leaves you in a different spot from where you started! Mind bending, madness, you will get lost a lot! EXTREMELY difficult!
+    # "Chaos": Your shuffled entrances will reshuffle every single day!
+  start_without: ["Buildings", "Villagers"] # Start without some items that you would usually have access to right off the bat.
+    # "Tools": Start without your basic tools. Your first progressive tool of each type, will be the basic one!
+    # "Backpack": Start without your first 12 backpack slots. You will receive starting backpacks only enough to reach 4 slots, and must unlock the rest!
+    # "Landslide": Start without the landslide that leads to the mines.
+    # "Community Center": Start without the items to get to your bundles. Community Center Key, Wizard Invitation, and Forest Magic
+    # "Buildings": Start without the farm buildings that usually are pre-built on the farm, like the shipping bin and pet bowl
+    # "House": Start without your farmhouse. You will wake up in the dirt of your farm until the day you manage to reach your bed.
+    # "Villagers": Start without all the befriendable villagers. Pelican Town is a Ghost Town! Note that you *always* Start without Kent and your Pet. This setting expands the behavior to everyone else.
+  season_randomization: randomized
+    # disabled: Seasons are all immediately available and you will start in spring
+    # randomized: You will start with a random season, and will earn the other 3 in a random order as Archipelago items
+    # randomized_not_winter: Same as randomized, but you are garanteed not to start in Winter
+    # progressive: You will start in spring, and unlock season as Archipelago items, but in the vanilla order, as "Progressive Season" items.
+  cropsanity: enabled
+    # disabled: All seeds and saplings can be purchased normally
+    # enabled: You need to unlock the ability to purchase individual seed and sapling types as archipelago items. Every unlock comes with a free sample of 1. Growing and harvesting the resulting crop is a check.
+  backpack_progression: early_progressive
+    # vanilla: You buy your backpack upgrades at Pierre's
+    # progressive: Backpack uprades are in the pool, you can buy two checks at Pierre's
+    # early_progressive: Backpack uprades are in the pool, but one of them is place early in the multiworld
+  backpack_size: 12 # Pick the size of backpacks! The size is the number of slots that are unlocked per backpack item. The number of items and locations generated will adapt accordingly
+    # Sizes allowed: 1-2-3-4-6-12
+  tool_progression: progressive_cheap
+    # vanilla: You buy your tool upgrades at Clint's
+    # progressive: Tool upgrades are in the pool, you can go ask Clint for checks using money and metal bars
+    # vanilla_cheap: Vanilla with a 60% discount on all tools
+    # vanilla_very_cheap: Vanilla with a 80% discount on all tools
+    # progressive_cheap: Progressive with a 60% discount on all tool checks
+    # progressive_very_cheap: Progressive with a 80% discount on all tool checks
+  elevator_progression: progressive_from_previous_floor
+    # vanilla: The mineshaft elevator is unlocked normally, as you progress through the mineshaft levels
+    # progressive: The mineshaft elevator is unlocked by Archipelago progressive items, and every 5 level in the mineshaft is a check.
+    # progressive_from_previous_floor: Same as progressive, but you need to reach that level by using a ladder from the previous floor. You cannot unlock an elevator check using the elevator
+  skill_progression: progressive_with_masteries
+    # vanilla: The player skills will gain experience locally, normally
+    # progressive: The player skills are upgraded through received progressive levels, and earned experience sends checks accordingly
+    # progressive_with_masteries: Same as "Progressive", but the 5 masteries are also shuffled, including some of their rewards
+  building_progression: progressive_cheap
+    # vanilla: Carpenter buildings are constructed normally
+    # vanilla_cheap: Vanilla with a 50% discount on all buildings
+    # vanilla_very_cheap: Vanilla with a 80% discount on all buildings
+    # progressive: Robin sells one-time checks for each buildings, and you receive free buildings as Archipelago items. Once received and constructed once, you can pay the vanilla price to construct more iterations of the same building
+    # progressive_cheap: Progressive with a 50% discount on all buildings
+    # progressive_very_cheap: Progressive with a 80% discount on all buildings
+  festival_locations: easy
+    # disabled: There are no checks to be obtained at the festivals
+    # easy: Participating in the festivals will check locations, but they are easy to do and just showing up is usually enough
+    # hard: The festival checks are only granted when the player performs well enough in them, so they need to take them seriously
+  journey_of_the_prairie_king: disabled
+    # disabled: Journey of the Prairie King is not included.
+    # victory: Journey of the Prairie King contains one location, obtainable by winning the default gamemode once, with no modifications
+    # victory_easy: Same as victory, except Journey of the Prairie King is made considerably easier through in-game buffs
+    #       You will start with one of each upgrade, 2 extra lives, and the drop rate of powerups and money is considerable increased
+    # full_shuffle: Journey of the Prairie King contains one location for each boss, plus one for each shop purchase. Upgrades and buffs will be received as Archipelago Items, making the game easier over time
+  junimo_kart: disabled
+    # disabled: Junimo Kart is not included.
+    # victory: Junimo Kart contains one location, obtainable by winning the default gamemode once, with no modifications
+    # victory_easy: Same as victory, except Junimo Kart is made considerably easier by having 8 Extra lives for every level
+    # full_shuffle: Junimo Kart contains one location for every level, 8 extra lives will be received as Archipelago Items, making the game easier over time
+  special_order_locations: board_short
+    # vanilla: Special orders are not shuffled
+    # board: The Special order board and rewards are items, and completing orders for the first time grants a check
+    # board_qi: In addition to the board, the difficult Qi Special Orders from the walnut room are also included
+    # board_short: Same as "board", but tasks have 40% reduced requirements
+    # board_very_short: Same as "board", but tasks have 80% reduced requirements
+    # board_qi_short: Same as "board_qi", but tasks have 40% reduced requirements
+    # board_qi_very_short: Same as "board_qi", but tasks have 80% reduced requirements
+  quest_locations: 0
+    # -1: Exclude all quests
+    # 0: Include Story Quests but no Help Wanted Quests
+    # 1-56: Include story quests, and the chosen number of help wanted quests as archipelago checks. Help Wanted quests are chosen randomly from the 56 possible ones of 5 different types, then pre-rolled by the generator.
+  fishsanity: exclude_legendaries
+    # none: None of the caught fish are AP locations
+    # legendaries: Catching legendary fish are AP locations
+    # special: Catching a pre-defined selection of important fish are AP locations
+    # randomized: A random selection of fish are chosen and need to be caught as AP locations
+    # all: Fishsanity! Every single fish being caught is an AP location.
+    # exclude_legendaries: Every fish except legendary fish
+    # exclude_hard_fish: Every fish except the ones considered difficult
+    # only_easy_fish: Only the easy fish are checks
+  museumsanity: milestones
+    # none: Museum donations are not included in the Archipelago shuffling
+    # milestones: Every donation milestone that gives a vanilla reward will instead give a check. Museum rewards are in the item pool
+    # randomized: A random selection of minerals and artifacts are chosen and need to be donated to the museum as AP locations. Museum rewards are in the item pool
+    # all: Museumsanity! Every single mineral and artifact being donated is an AP location.
+  monstersanity: one_per_monster
+    # none: No checks for slaying monsters
+    # one_per_category: Every category visible at the adventure guild gives one check
+    # one_per_monster: Every unique monster gives one check
+    # goals: The Monster Eradication Goals each contain one check
+    # short_goals: The Monster Eradication Goals each contain one check, but are reduced by 60%
+    # very_short_goals: The Monster Eradication Goals each contain one check, but are reduced by 90%
+    # progressive_goals: The Monster Eradication Goals each contain 5 checks, at each step 20% of the way
+    # split_goals: The Monster Eradication Goals are split by monsters, each monster has one check
+  shipsanity: none # New Value: Crops And Fish!
+    # none: No checks for shipping items
+    # crops: Every crop and forageable being shipped is a check
+    # fish: Every fish being shipped is a check
+    # crops_and_fish: Every Crop, forageable and fish is a check
+    # full_shipment: Every item in the collections being shipped is a check
+    # full_shipment_with_fish: Full Shipment, with all fish added to it
+    # everything: Every item in the game that can be shipped must be shipped
+  cooksanity: none
+    # none: No checks for cooking recipes
+    # queen_of_sauce: All Queen of Sauce recipes give a check when cooked
+    # all: All recipes give a check when cooked
+  chefsanity: [] # Same setting, but changed format to be an OptionSet
+    # "Queen of Sauce": Shuffle recipes from the Queen of Sauce
+    # "Purchases": Shuffle recipes purchased in shops
+    # "Skills": Shuffle recipes learned from skill level ups
+    # "Friendship": Shuffle recipes learned from friendships
+  craftsanity: none
+    # none: Crafting recipes are not shuffled. No Checks for crafting items
+    # all: Crafting each item is a check
+  friendsanity: none
+    # none: Relationships are not included in the Archipelago shuffling
+    # bachelors: Friendship up to 8 hearts with the town bachelors are shuffled
+    # starting_npcs: Friendship up to 10 hearts (8 for bachelors) with the starting NPCs are shuffled. This excludes NPCs that require an event or item to be reached, like Sandy, Krobus, Kent, etc.
+    # all: Friendship up to 10 hearts (8 for bachelors) with every NPC in the game are shuffled.
+    # all_with_marriage: Same as all, but bachelors must each be befriended up to 14 hearts, which includes marrying every single one in succession. Not recommended for new players
+  friendsanity_heart_size: 4
+    # 1-8: How many hearts are granted per heart item, and how many hearts must be earned to send a single check. A higher number reduces heart item clutter in the pool. The last heart is bounded to the relationship maximum.
+  eatsanity: [] # Location checks for eating various items. Any combination is valid.
+    # "Cooking": Include cooked and crafted food
+    # "Crops": Include food that is grown or foraged
+    # "Fish": Include fish and food that is fished
+    # "Artisan": Include animal products and artisan goods
+    # "Shop": Include food sold in shops
+    # "Poisonous": Whether to also include food that causes negative effects to the player, from the selected categories above.
+    # "Lock Effects": Whether to also include Enzyme items that allow you to digest items and get their effects. Without enzymes, eating gives you nothing!
+  booksanity: power
+    # none: Books are not shuffled
+    # power: Reading power books are locations, the powers from them are items
+    # power_skill: Same as "power", but reading skill books are also checks
+    # all: Same as "power_skill", plus the inclusion of Lost Books as items and reading them as locations
+  walnutsanity: ["Puzzles", "Bushes", "Dig Spots"]
+    # Puzzles: "Unique" tasks that give walnuts (ex: gem birds, darts, etc)
+    # Bushes: All the walnuts that are visible on a bush
+    # Dig Spots: All the buried walnuts on the Island
+    # Repeatables: All the walnuts obtained by doing something a lot. Ex: 5 walnuts can be obtained from fishing
+  moviesanity: one # Location checks for watching movies. Finally a use for that pesky movie theater!
+    # none: No reason to watch movies
+    # one: There is one check for watching any movie
+    # all_movies: There is one check per movie, has to watch them all!
+    # all_movies_loved: You need to watch every movie, but for a movie to count, you must invite someone who loves it
+    # all_movies_with_loved_snack: Watching the movie only counts if you invite someone who loves the movie, and buy them a loved snack
+    # all_movies_and_all_snacks: Watch all movies with someone who loves them, and purchase all the snacks once
+    # all_movies_and_all_loved_snacks: Watch all movies with someone who loves them and purchase all the snacks for someone who loves them.
+  secretsanity: ["Easy", "Fishing", "Secret Notes"] # Location checks for finding secrets!
+    # "Easy": Includes secrets that are easy to obtain, if you know where to look
+    # "Difficult": Includes secrets that are very difficult, grindy, or RNG. Not for the faint of heart.
+    # "Fishing": Includes all the secret items you can fish up in various places
+    # "Secret Notes": Includes fulfilling all the secret notes
+  hatsanity: [] # Location Checks for wearing hats
+    # "Easy": Include hats that are easy to obtain
+    # "Tailoring": Include hats that you craft yourself in the sewing machine
+    # "Medium": Include hats that are "medium", which means they might take a bit of grind or investment to get
+    # "Difficult": Include hats that are difficult to obtain, might require a decent amount of time or resources
+    # "RNG": Include hats that rely on pure luck to get and are very annoying to obtain.
+    # "Near Perfection": Include hats that require you to fulfill something on the level of a perfection task (ex: cook all recipes) to get. Doing all of them together will result in a Perfection-difficulty slot
+    # "Post Perfection: Include all hats, even those that need you to complete perfection and beyond. EXTREMELY DIFFICULT.
+  include_endgame_locations: 'false' # Include grindy, late-game tasks as locations. Notably, Wizard Blueprints, Return Scepter, Statue of Endless Fortune, etc.
+  movement_buff_number: 6
+    # 0-12: Number of movement speed buffs in the pool
+  enabled_filler_buffs: ["Luck", "Damage", "Defense", "Immunity", "Health", "Energy", "Bite Rate", "Fish Trap", "Fishing Bar Size"]
+    # This is the list of permanent buffs that can roll as filler items. The more filler you have, the more of these buffs you'll get.
+  exclude_ginger_island: 'false'
+    # true/false: Forcefully excludes every item and location that is related to Ginger Island, and removes both the Obelisk and the Boat repair from the item pool.
+    # When activating this setting, you will never need to, nor be able to, go to Ginger Island. This includes island quests, special orders, fish, and Leo's friendsanity hearts.
+    # If true, Walnutsanity will be forced disabled
+  trap_difficulty: hard
+    # no_traps: There are no trap items in the pool. Filler items are only resource packs.
+    # easy: Trap items are intended to be funny and not very punishing
+    # medium: Trap items are minor annoyances that a competent player will deal with reasonably easily
+    # hard: Trap items are major annoyances that can be fairly punishing
+    # hell: trap items are extremely punishing and difficult and will severely impact gameplay
+    # nightmare: Good Luck.
+    # eldritch: You will be missed.
+  trap_distribution:
+    "Butterfingers Trap": 100
+    # Specify the weighted chance of rolling individual traps when rolling random filler items.
+    # The average filler item should be considered to be "100", as in 100%.
+    # So a trap on "200" will be twice as likely to roll as any filler item. A trap on "10" will be 10% as likely.
+    # You can use weight "0" to disable this trap entirely. The maximum weight is 1000, for x10 chance
+    # Here are the new traps:
+    #    Butterfingers Trap
+    #    Sale Trap
+    #    Encumbered Trap
+    #    Spoiled Trap
+    #    Super Monster Trap
+    #    We Moo Unseen Trap
+    #    Lorax Trap
+    #    Climate Change Trap
+    #    Noise Trap
+    #    Fishing Trap
+    #    Menu Trap
+    #    Emote Trap
+    #    Makeover Trap
+    #    Back To School Trap
+    #    Tired Trap
+    #    Injury Trap
+  data_randomization_behavior: weighted_randomized # Describes how your chosen Data Randomization toggles will behave, if any.
+    # Note that not all toggles support all behaviors. If a toggle does not support your chosen behavior, it will use the closest easier behavior that applies.
+    # off: No Data Randomization will occur.
+    # shuffled: The affected values are shuffled with each other, without repeats.
+    # weighted_randomized: The affected values are randomized using their original weights, with repeats.
+    # randomized: The affected values are randomized from the pool of original values, without weights, with repeats
+    # normal_randomized: All original values are converted to a log-transformed normal distribution, then values are picked at random on this distribution. The shape will roughly follow the original distribution, but the resulting values might not have existed in the original data.
+    # range_randomized: Values are generated at random, between the minimum and the maximum of the original data set, with no regards for frequency, or presence of the values in the original data.
+  data_randomization: ["Fish Difficulty", "Fish Season", "Fish Weather", "Fish Location", "Fish Sell Price", "Crop Sell Price", "Growth Season", "Shop Prices", "Shop Currencies", "Shop Prices Across Vendors", "Festival Season", "Festival Date", ] # Choose what data will be randomized in your game. Sometimes, a given value does not neatly fit in any toggle, so a bit of subjective executive decisions have been made to make it work.
+    # NOTE: For these toggles, mostly shop-related ones, ONLY data that is known by the apworld and considered in logic, will get shuffled. Items that are sold but irrelevant to logic, will not get their data randomized, because the apworld is not aware of them.
+    # "Cohesive Fish": All other enabled Fish toggles will stick "together" to shuffle cohesively instead of separately. Cohesive randomization might automatically bring in more aspects if necessary for technical reasons
+    # "Fish Difficulty": Difficulty values of all fish
+    # "Fish Season": Which seasons fish bite in
+    # "Fish Weather": What weathers fish bite in
+    # "Fish Location": What bodies of water fish bite in
+    # "Fish Sell Price": The value you can sell fish for
+    # "Fish Catch Method": Whether you catch a fish with a fishing rod, or with a crab pot. If you are not randomizing fish difficulties as well, the crab pot fish turning into rod fish will get assigned a random difficulty.
+    # "Crop Sell Price": The value you can sell crops for
+    # "Growth Time": How long seeds take to grow into crops
+    # "Growth Season": What seasons seeds can grow in
+    # "Which Crop From Which Seed": What crops come from which seed (very chaotic!)
+    # "Shop Prices": The currency price of items in shops. Prices are only shuffled within the same currency.
+    # "Shop Prices Across Vendors": Allows randomizing prices across shops. Only applies if you enabled "Shop Prices". Without this toggle, prices are only shuffled with each other in the same shop.
+    # "Shop Currencies": What currency is requested for shop purchases.
+    # "Shop Extra Materials": What extra materials are requested for shop entires. This also includes all trade items for shops such as the Desert Trader.
+    # "Festival Season": What season festivals take place in. Does not include passive festivals such as the night market due to technical limitations
+    # "Festival Date": What date the festivals take place on. Does not include passive festivals such as the night market due to technical limitations
+    # "Villager Birthdays": Shuffle the birthday seasons (and days) of villagers
+  custom_logic: ["Hard Fishing", "Hard Mining", "Hard Combat", "Deep Mining", "Hard Money"] # Enable various customizations to the logic of the generator. Some flags are inherently incompatible with each other, the harder flag takes priority.Some of these toggles can, if the player is not careful, force them to reset days.
+    # "Chair Skips": Chair skips are considered in-logic
+    # "Easy Fishing": +2 Required fishing levels
+    # "Hard Fishing": -2 Required fishing levels
+    # "Extreme Fishing": -4 Required fishing levels
+    # "Easy Mining": +1 required pickaxes and +2 required mining levels
+    # "Hard Mining": -1 required pickaxes and -2 required mining levels
+    # "Extreme Mining": -2 required pickaxes and -4 required mining levels
+    # "Easy Combat": +1 required weapon and +2 required combat levels
+    # "Hard Combat": -1 required weapon and -2 required combat levels
+    # "Extreme Combat": -2 required weapon and -4 required combat levels
+    # "Deep Mining": x2 Mine depth expectations (default is 10 floors for mines, 25 for skull cavern)
+    # "Very Deep Mining": x4 Mine depth expectations
+    # "Ignore Birthdays": Villager birthdays are not considered in logic
+    # "Easy Money": x0.25 to earnings expectations
+    # "Hard Money": x2 to earnings expectations
+    # "Extreme Money": x8 to earnings expectations
+    # "Nightmare Money": x20 to earnings expectations
+    # "Bomb Hoeing": Hoeing ground is in logic without a hoe
+    # "Rain Watering": Watering crops is in logic without a watering can
+    # "Critical Free Samples": Free samples of items are considered in logic without a renewable source
+    # "FIBS Only For Hard To Find": Require FIBS only for fish that are in few regions and seasons
+    # "No FIBS": Never require FIBS in logic at all.
+  multiple_day_sleep_enabled: 'true'
+    # true/false: New feature allowing you to sleep several days at once. It is recommended to turn this on to avoid the game taking too long
+    # It allows the player to quickly skip long periods of time, to reach specific seasons or events. All decay mechanics (friends, animals, fences) will apply.
+  multiple_day_sleep_cost: 0
+    # 0-200: The cost of the multisleep feature, in in-game money, per day skipped. The default value of zero is very strong, so this allows you to customize your experience
+  experience_multiplier: 200
+    # 25-800: Multiplier to the experience gained on player skills. 100 is the vanilla experience gain, 200 is double, and so on. 
+  friendship_multiplier: 200
+    # 25-800: Multiplier to the friendship points gained from interactions with NPCs. 100 is vanilla, 200 is double, and so on.
+  debris_multiplier: half
+    # vanilla: The farm will start with, and generate over time, the normal amount of debris. Debris are natural grass, weeds, stones, twigs, and trees that are not grown from a seed
+    # half: Starting and spawned debris are halved
+    # quarter: Starting and spawned debris are reduced to 25% of their normal rate
+    # none: The farm will start fully cleared, and no debris will ever spawn on it. You can still plant grass and trees yourself.
+    # start_clear: The farm is completely cleared at the beginning of the game, but will spawn debris normally afterwards
+  quick_start: 'true'
+    # true/false: Starting a new game will give you several quality of life items as gifts when starting the game.
+  gifting: 'true'
+    # true/false: Allows sending items as gifts to other Stardew players and receiving gifts from other Stardew players
+  mods: ["Bigger Backpack", "Luck Skill"] # Choose any combination of the following list of supported mods. Relevant things will be shuffled for each mod, often based on other settings in this yaml
+    # ["Tractor Mod", "Bigger Backpack", "Skull Cavern Elevator",
+    #  "Luck Skill", "Socializing Skill", "Archaeology", "Binning Skill", "Juna - Roommate NPC",
+    #  "Professor Jasper Thomas", "Alec Revisited", "Mister Ginger (cat npc)",
+    #  "Ayeisha - The Postal Worker (Custom NPC)", "Hat Mouse Lacey",
+    #  "Alecto the Witch", "Distant Lands - Witch Swamp Overhaul"]
+  bundle_whitelist: [] # Allows you to choose specific bundles for your community center. Enter all the bundle names you want.
+    # This only works for remixed, remixed_anywhere and meme.
+    # If more bundles are whitelisted than the slots available for their room, the choice will happen randomly from the whitelisted bundles
+  bundle_blacklist: [] # Allows you to ban specific bundles from your community center. Enter all the bundle names you don't want.
+    # This only works for remixed, remixed_anywhere and meme.
+    # If too many bundles are blacklisted, all not-blacklisted bundles will be picked, then the remaining spots will be taken by random blacklisted bundles.
+  allowed_filler_items: ["Farming Items", "Fishing Items", "Fruit Trees", "Food", "Buff Food", "Consumables", "Machines", "Storage", "Quality Of Life", "Materials", "Money", "Currencies", "Rings", "Hats", "Decorations"]
+    # "Farming Items": Items to help with farming. Fertilizers, sprinklers...
+    # "Fishing Items": Items to help with fishing. Baits, Bobbers...
+    # "Fruit Trees": Extra Fruit Trees
+    # "Food": Food that doesn't give buffs
+    # "Buff Food": Food that gives buffs
+    # "Consumables": Other consumables. Warp Totems, Staircases...
+    # "Machines": Various machines. Enables a lot of OoL
+    # "Storage": Storage items. Chests, Big Chests...
+    # "Quality Of Life": Items that are nice to have. Key to the town, Horse Flute...
+    # "Materials": Construction Materials. Wood, Stone...
+    # "Money": Packs of money
+    # "Currencies": Packs of other currencies. Walnuts, Qi Gems, Calico eggs...
+    # "Rings": Various rings
+    # "Hats": Various hats.
+    # "Decorations": Various decorations and furniture
+  entrance_plando: {} # Set where specific Entrances go instead of being randomized.
+    # Should have entries of the format
+    # - entrance: "Farm to Bus Stop"
+    #   exit: "Forest to Town"
+    #   direction: "both"
+    #   percentage: 100
+    # which will make leaving the farm from the right send you to the town from the left bottom.
+    # Note that this even works for entrances that are not randomized by Entrance Randomization. In the example
+    # 'Town to Forest' would also get randomized even if it wasn't before to negate failures. Creating connections that
+    # do not match your other entrance rando options might work but could create errors later on when trying to connect
+    # the other entrances. Use at your own risk.
+    # Note: The _exit_ direction only works for two-way connections (yes Forest to Farm, no Use Beach Totem)
+  start_inventory: {"Gold Clock": 1}
+  death_link: 'true'
+  
+  # Jojapocalypse settings. Jojapocalypse is a game mode where you can buy any and all checks from Joja in exchange for money, and also, your soul and community
+  jojapocalypse: disabled
+    # Disabled: No Jojapocalypse
+    # Allowed: Jojapocalypse is available, but you can choose to use it or not
+    # Forced: Jojapocalypse is forced. You can ONLY earn checks by purchasing them from Joja
+  joja_start_price: 100 # The start price of Jojapocalypse checks. Every purchase increases the prices
+  joja_end_price: 20000 # The end price of Jojapocalypse checks. This will be the final price of your last check
+  joja_pricing_pattern: exponential # The pricing pattern for Joja checks
+    # linear: Prices increase linearly from minimum to maximum. Every purchase increases by the same amount
+    # exponential: Prices increase exponentially. The early checks barely increase prices, the later ones increase it by a massive amount.
+  joja_purchases_for_membership: 10 # After this number of purchases, you will become a Joja member. Your community Center will turn into a warehouse. If you receive a movie theater before reaching this number of purchases, Joja will get driven out of town like usual. If you are on "Forced", you start as a member.
+  joja_are_you_sure: false # Jojapocalypse is intentionally designed to be unfun, grindy, and make the player feel bad for their choices. It is designed against the player, not for the player. Are you SURE you want to play it?
+description: 'Generated by https://archipelago.gg/'
+game: Stardew Valley
+name: Jeff-STAR

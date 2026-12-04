@@ -1,62 +1,71 @@
+// Slot names are the `name:` in each YAML in Archipelago-0.6.6/Players/ (not the file name).
+// '' means no custom emote yet: add one here once it's uploaded to the server.
 const SLOT_EMOTES = {
     // --- HDW (All) ---
-    'AllBingo':         '<:bingo:1508530625496219649>',
+    'AllF1':            '<:f1:1578526761782616146>', 
+    'AllQuest':         '<:APQuest:1510055269042753690>', 
     'AllRepo':          '<:repo:1469451338936090848>',
+    'AllWalk':          '<:bigwalk:1578529342454239283>', 
+
+    // --- Aria ---
+    'AriaPortal':       '<:portal2:1508530702545588427>',
 
     // --- Av ---
-    'AvFlipwitch':      '<:flipwitch:1469420881787752687>',
-    'AvFuni':           '<:funi:1510054135951655112>',
+    'AvBugsBunny':      '<:bugsbunny:1578529275043127458>',
+    'AvCowtastic':      '<:cowtastic:1578530022170558564>',
     'AvGenshin':        '<:genshin:1443882704834658387>',
-    'AvHat':            '<:hatintime:1423880268460326995>',
-    'AvOri':            '<:oriwotw:1426636447817138397>',
+    'AvJak&Daxter':     '<:jakdaxter:1578529278981705808>',
+    'AvToyStory':       '<:toystory2:1578529682134007868>',
+    'AvTy2':            '<:ty2:1578529282433749215>',
 
     // --- Ethan ---
-    'Ethan-HK':         '<:hollowknight:1423880850658955374>',
-    'Ethan-Mania':      '<:sonicmania:1559961874857070715>',
-    'Ethan-Piku':       '<:pikuniku:1559961873879662592>',
-    'Ethan-SMO':        '<:odyssey:1559961872910913606>',
-    'Ethan-TP':         '<:twilightprincess:1426636411980877985>',
+    'Ethan-AC':         '<:animalcrossing:1578529272413425674>',
+    'Ethan-Bloons':     '<:bloons:1469452497251860491>',
+    'Ethan-Bugsnax':    '<:bugsnax:1578529277710704780>',
+    'Ethan-Crab':       '<:crabchampions:1508530689924927671>',
+    'Ethan-Refunct':    '<:refunct:1487617840096874566>',
+    'Ethan-WD':         '<:welldweller:1578529284358799430>',
 
     // --- iapg ---
-    'iapg-silk':        '<:silksong:1559961871295979710>',
-    'iapg-smo':         '<:odyssey:1559961872910913606>',
-    'iapg-ucg':         '<:ucg:1559961869782093875>',
+    'iapg-bf':          '<:oriforest:1423880585331478608>',
+    'iapg-dkc2':        '<:DKC2:1510054137147035748>',
+    'iapg-wotw':        '<:oriwotw:1426636447817138397>',
 
     // --- Jeff ---
-    'Jeff-HEX':         '<:hexagon:1560372370898681956>',
-    'Jeff-RM':          '<:rustedmoss:1560372071815712899>',
-    'Jeff-SJ':          '<:celeste:1443882718591975444>',
-    'Jeff-SMO':         '<:odyssey:1559961872910913606>',
-    'Jeff-UCG':         '<:ucg:1559961869782093875>',
+    'Jeff-LAND':        '<:landstalker:1510054804825833655>',
+    'Jeff-SJ':          '<:strawberryjam:1559961863561805975>',
+    'Jeff-SMG':         '<:supermariogalaxy:1578528045415923814>',
+    'Jeff-STAR':        '<:stardew:1423880027707015199>',
+    'Jeff-TETRIS':      '<:tetriseffect:1578527680628920340>',
+    'Jeff-TT':          '<:toontown:1578527649372831774>',
+
+    // --- Jeff & Yacob (shared) ---
+    'JeffYacob-KTANE':  '<:ktane:1426637126233100378>',
 
     // --- Nate ---
-    'NateCeleste':      '<:celeste:1443882718591975444>',
-    'NateDoom':         '<:doom:1560372073094975539>',
-    'NateHat':          '<:hatintime:1423880268460326995>',
-    'NateTunic':        '<:tunic:1469420324570402867>',
+    'NateBO3':          '<:blackops3:1578527332204023879>',
+    'NateChess':        '<:checksmate:1487620249506545855>',
+    'NateFih':          '<:genshin:1443882704834658387>', // NateGenshin.yaml
+    'NateMarble':       '<:marble:1508530698733223946>',
+    'NateSpire':        '<:slaythespire:1510055513193320449>',
 
     // --- Vlad ---
-    'vlad-dice':        '<:yachtdice:1469421299972702463>',
-    'vlad-frog':        '<:frogmonster:1487562749067395212>',
-    'vlad-gta':         '<:gta:1559961868787908779>',
-
-    // --- Xypod ---
-    'Xypod-CT':         '<:clustertruck:1443882716725645342>',
-    'Xypod-DRG':        '<:drg:1426636430657982534>',
-    'Xypod-TN':         '<:terranil:1559961867374428262>',
+    'vlad-blue':        '<:bluefire:1578527207733858530>',
+    'vlad-ultra':       '<:ultrakill:1426636375863722075>',
 
     // --- Yacob ---
-    'Yacob-BP':         '<:blueprince:1559961866074193920>',
-    'Yacob-FW':         '<:flipwitch:1469420881787752687>',
-    'Yacob-LOR':        '<:libraryofruina:1508530697348845768>',
-    'Yacob-MIKU':       '<:divamegamix:1426636473150734437>',
-    'Yacob-NW':         '<:neonwhite:1559961864689946714>',
+    'Yacob-BW':         '<:pkmnblack:1426636870363643995>',
+    'Yacob-DS2':        '<:ds2:1578526935485648997>',
+    'Yacob-KH2':        '<:kingdomhearts2:1423886593399455784>',
+    'Yacob-SPIRE':      '<:slaythespire:1510055513193320449>',
+    'Yacob-UCG':        '<:ucg:1559961869782093875>',
+    'Yacob-YGO':        '<:yugioh:1578526763406065664>',
 };
 
 const SLOT_NAMES = Object.keys(SLOT_EMOTES).sort();
 
-// Slots Universal Tracker can't track properly (A Hat in Time, Library of Ruina); logic commands only show their check counts
-const UNTRACKED_SLOTS = ['AvHat', 'NateHat', 'Yacob-LOR'];
+// Slots Universal Tracker can't track properly (e.g. A Hat in Time, Library of Ruina); logic commands only show their check counts
+const UNTRACKED_SLOTS = [];
 
 const FLAG_EMOTES = {
     Progression: '<:Progression:1495879488716668988>',

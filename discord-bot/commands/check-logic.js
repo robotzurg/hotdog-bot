@@ -1,6 +1,7 @@
 const { SlashCommandBuilder, InteractionContextType, ActionRowBuilder, ButtonBuilder, ButtonStyle } = require('discord.js');
 const db = require('../db.js');
 const { SLOT_NAMES, SLOT_EMOTES, UNTRACKED_SLOTS } = require('../slots.js');
+const { prioritizeForUser } = require('../players.js');
 const tracker = require('../tracker.js');
 const archipelago = require('../archipelago.js');
 
@@ -21,7 +22,7 @@ module.exports = {
 
     async autocomplete(interaction) {
         const focusedValue = interaction.options.getFocused().toLowerCase();
-        const filtered = SLOT_NAMES.filter(name => name.toLowerCase().includes(focusedValue));
+        const filtered = prioritizeForUser(SLOT_NAMES, interaction.user.id).filter(name => name.toLowerCase().includes(focusedValue));
         await interaction.respond(filtered.slice(0, 25).map(name => ({ name, value: name })));
     },
 

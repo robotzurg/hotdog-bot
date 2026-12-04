@@ -1,0 +1,410 @@
+﻿# Q. What is this file?
+# A. This file contains options which allow you to configure your multiworld experience while allowing
+#    others to play how they want as well.
+#
+# Q. How do I use it?
+# A. The options in this file are weighted. This means the higher number you assign to a value, the
+#    more chances you have for that option to be chosen. For example, an option like this:
+#
+#    map_shuffle:
+#      on: 5
+#      off: 15
+#
+#    Means you have 5 chances for map shuffle to occur, and 15 chances for map shuffle to be turned
+#    off.
+#
+# Q. I've never seen a file like this before. What characters am I allowed to use?
+# A. This is a .yaml file. You are allowed to use most characters.
+#    To test if your yaml is valid or not, you can use this website:
+#        http://www.yamllint.com/
+#    You can also verify that your Archipelago options are valid at this site:
+#        https://archipelago.gg/check
+
+# Your name in-game, limited to 16 characters.
+#     {player} will be replaced with the player's slot number.
+#     {PLAYER} will be replaced with the player's slot number, if that slot number is greater than 1.
+#     {number} will be replaced with the counter value of the name.
+#     {NUMBER} will be replaced with the counter value of the name, if the counter value is greater than 1.
+name: Jeff-TETRIS
+
+# Used to describe your yaml. Useful if you have multiple files.
+description: 'Default Tetris Effect: Connected Template'
+
+game: 'Tetris Effect: Connected'
+requires:
+  version: 0.6.8 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    'Tetris Effect: Connected': 0.2.1 # Version of the world required for this yaml to work as expected.
+
+'Tetris Effect: Connected':
+  ################
+  # Game Options #
+  ################
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 50 # equivalent to 0
+    normal: 0 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 0
+    minimal: 50
+
+  unlock_method:
+    # Sets how do you want to unlock your stages. Applies to Effect mode if enabled
+    # 
+    # - **Individual:** One item for each individual stage/mode is added to the multiworld
+    # - **Grouped:** One item for each area/mode group is added to the multiworld
+    individual: 50
+    grouped: 0
+
+  include_effect:
+    # Set to true if you want the Effect game modes included and shuffled in the multiworld.
+    # To 'clear' and Effect mode, you must obtain a C rank on it.
+    'false': 0
+    'true': 50
+
+  excluded_modes:
+    # Allows you to set which modes in the Effect mode will contain location 
+    # checks in them. By default, Master mode and Classic Score Attack are in 
+    # this list. It is discouraged to do master mode unless you know what you're doing
+    # 
+    # The available options are: Marathon, Zone Marathon, Ultra, Sprint, Master, 
+    # Classic Score Attack, Chill Marathon, Quick Play, Sea Playlist, Wind Playlist, 
+    # World Playlist, All Clear, Combo, Target, Countdown, Purify and Mystery.
+    # You may also do the following to exclude an entire group of modes: Classic,
+    # Relax, Focus and Adventorous
+    ['Master', 'Classic Score Attack']
+
+  stage_clears_required_to_goal:
+    # Sets how many stages and modes (if Effect is enabled) do you have to 
+    # clear in order to access Metamorphosis.
+    # There are 26 stages in Story mode and 17 Effect modes without exclusions, 
+    # making 43 total possible clears.
+    # 
+    # If Effect is disabled and the value is set above 26, this option will be 
+    # set to said number, requiring you to play all of Story mode.
+    # Otherwise excluded Effect modes are also considered.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 1
+    # Maximum value is 43
+    30: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-1-43: 0 # random value between 1 and 43
+
+  enable_ranksanity:
+    # Adds locations based on your rank, from E rank to SS rank (max rank can 
+    # be configured below to accomodate less experienced players).
+    # Applies to Effect modes if it's enabled. Consider excluding rank 
+    # locations if you have trouble with a specific mode, but would not
+    # like to exclude the mode entirely
+    'false': 0
+    'true': 50
+
+  ranksanity_limit:
+    # Sets up to what ranks will be counted as locations on the Story mode.
+    # 
+    # Make sure this is a rank you can consistently obtain or you could stale the 
+    # whole multiworld
+    c_rank: 0
+    b_rank: 50
+    a_rank: 0
+    s_rank: 0
+    ss_rank: 0
+
+  effect_ranksanity_limit:
+    # Sets up to what ranks will be counted as locations on Effect modes.
+    # Has no effect if Include Effect Mode is false.
+    # 
+    # Make sure this is a rank you can consistently obtain or you could stale the 
+    # whole multiworld
+    c_rank: 0
+    b_rank: 50
+    a_rank: 0
+    s_rank: 0
+    ss_rank: 0
+    disable: 0
+
+  start_with_zone:
+    # When false, the zone becomes an item in the multiworld 
+    # that has to be obtained for you to use the zone mechanic.
+    # Affects the logic of zone trick locations, set on the Trick 
+    # Locations section, and rank locations if ranksanity is enabled.
+    # This however can lead to sudden flood of checks to do when obtained
+    # which can be grindy. You can use Zone Marathon to do these checks.
+    'false': 0
+    'true': 50
+
+  death_link:
+    # Enable death link for this game. If you die, everyone else with it 
+    # enabled also dies. Of course, the other way around also applies
+    # 
+    # - **Enabled:** Normal behaviour. If you get deathlinked, you instantly top out
+    # - **Painful:** When deathlinked, you receive 10 lines to your board instantly
+    # - **Reduced:** You receive 6 lines upon deathlink, applied on the next mino drop
+    enabled: 0
+    painful: 0
+    reduced: 50
+    disabled: 0
+
+  trap_fill_percentage:
+    # Sets a percentage of how many of the filler items in your world will 
+    # be traps. Setting this to 0 will disable traps
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 100
+    30: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-100: 0 # random value between 0 and 100
+
+  allow_tricks_on_effect:
+    # Sets if trick locations can be obtained when playing Effect modes
+    # Only Marathon will make it so only Marathon and Zone Marathon give them.
+    # Except Focus will allow all but All Clear, Combo and Target modes, for
+    # if you're looking to do certain tricks normally
+    disallow: 50
+    only_marathon: 0
+    except_focus_modes: 0
+    allow: 0
+
+  ###################
+  # Trick Locations #
+  ###################
+  tspin_locations_num:
+    # How many locations there will be by doing 4 t-spins of any kind
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 50
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-50: 0 # random value between 0 and 50
+
+  backtoback_locations_num:
+    # How many locations there will be for doing 3 back-to-backs. Back-to-backs 
+    # are counted by doing 2 or more consecutive t-spins, mini t-spin or Tetris
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 50
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-50: 0 # random value between 0 and 50
+
+  tetrisclear_locations_num:
+    # How many locations there will be by doing 6 Tetris line clears (4 lines)
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 50
+    15: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-50: 0 # random value between 0 and 50
+
+  combo_locations_num:
+    # How many locations there will be by doing a 4 combo (clear at least 1 line 
+    # 4 consecutive times)
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 50
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-50: 0 # random value between 0 and 50
+
+  all_clear_locations_num:
+    # How many locations there will be by achieving an All Clear (the game 
+    # board is emptied by the player)
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 20
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-20: 0 # random value between 0 and 20
+
+  tspin_triple_locations_num:
+    # How many locations there will be by doing a T-Spin triple. T-Spin 
+    # triples are advanced so make sure you at least know how to set them up
+    # 
+    # (Note: Trick locations are logically spread to 4 per stage)
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 20
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-20: 0 # random value between 0 and 20
+
+  zone_locations_behaviour:
+    # Specifies how zone-related locations will be checked when you complete a zone
+    # 
+    # - **Singular:** When exiting the zone, only the location related to the amount of
+    # lines cleared will be sent (ex. a 12 line zone will only send 'Made 1 dodecatris').
+    # - **Include Previous:** When exiting the zone, the location related to the amount
+    # of lines cleared and all the previous ones will be sent (ex. a 12 line zone will
+    # send both 'Made 1 dodecatris' and 'Made 1 octotris')
+    singular: 0
+    include_previous: 50
+
+  octotris_locations_num:
+    # How many locations there will be by finishing a zone with 8 or 
+    # more lines cleared
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 50
+    10: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-50: 0 # random value between 0 and 50
+
+  dodecatris_locations_num:
+    # How many locations there will be by finishing a zone with 12 or 
+    # more lines cleared
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 25
+    5: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-25: 0 # random value between 0 and 25
+
+  decahexatris_locations_num:
+    # How many locations there will be by finishing a zone with 16 or 
+    # more lines cleared
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 25
+    1: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-25: 0 # random value between 0 and 25
+
+  perfectris_locations_num:
+    # How many locations there will be by finishing a zone with 18 or 
+    # more lines cleared
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 20
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-20: 0 # random value between 0 and 20
+
+  ultimatris_locations_num:
+    # How many locations there will be by finishing a zone with 20 or 
+    # more lines cleared. This can prove to be really difficult so be 
+    # mindful when increasing this value
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 15
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-15: 0 # random value between 0 and 15
+
+  kirbtris_locations_num:
+    # How many locations there will be by finishing a zone with 21 or 
+    # more lines cleared. If you don't know how to use IRS (the Initial 
+    # Rotation System) it is strongly encouraged to keep this at 0
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 10
+    0: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-10: 0 # random value between 0 and 10
+
+  ###########################
+  # Item & Location Options #
+  ###########################
+  local_items:
+    # Forces these items to be in their native world.
+    []
+
+  non_local_items:
+    # Forces these items to be outside their native world.
+    []
+
+  start_inventory:
+    # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
+    {}
+
+  start_hints:
+    # Start with these item's locations prefilled into the ``!hint`` command.
+    []
+
+  start_location_hints:
+    # Start with these locations and their item prefilled into the ``!hint`` command.
+    []
+
+  exclude_locations:
+    # Prevent these locations from having an important item.
+    []
+
+  priority_locations:
+    # Prevent these locations from having an unimportant item.
+    []
+
+  item_links:
+    # Share part of your item pool with other players.
+    []
+
+  plando_items:
+    # Generic items plando.
+    []

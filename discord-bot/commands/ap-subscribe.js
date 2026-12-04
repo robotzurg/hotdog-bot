@@ -1,6 +1,7 @@
 const { SlashCommandBuilder, MessageFlags, InteractionContextType } = require('discord.js');
 const db = require('../db.js');
 const { SLOT_NAMES } = require('../slots.js');
+const { prioritizeForUser } = require('../players.js');
 
 const GROUPS = ['Progression', 'Useful', 'Trap', 'Junk'];
 
@@ -33,7 +34,7 @@ module.exports = {
 
         if (focused.name === 'slot-name') {
             const query = focused.value.toLowerCase();
-            const filtered = SLOT_NAMES.filter(n => n.toLowerCase().includes(query));
+            const filtered = prioritizeForUser(SLOT_NAMES, interaction.user.id).filter(n => n.toLowerCase().includes(query));
             await interaction.respond(filtered.slice(0, 25).map(n => ({ name: n, value: n })));
         } else if (focused.name === 'value') {
             const type = interaction.options.getString('type');

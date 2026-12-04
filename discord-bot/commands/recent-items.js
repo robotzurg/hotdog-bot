@@ -2,6 +2,7 @@ const { SlashCommandBuilder, InteractionContextType, ActionRowBuilder, ButtonBui
 const db = require('../db.js');
 const archipelago = require('../archipelago.js');
 const { SLOT_NAMES, SLOT_EMOTES, FLAG_EMOTES, itemEmote } = require('../slots.js');
+const { prioritizeForUser } = require('../players.js');
 
 const TIMEFRAMES = [
     { name: 'Last 15 minutes', value: '15m', ms: 15 * 60 * 1000 },
@@ -74,7 +75,7 @@ module.exports = {
             const filtered = groups.filter(g => g.toLowerCase().includes(query));
             await interaction.respond(filtered.slice(0, 25).map(n => ({ name: n, value: n })));
         } else {
-            const filtered = SLOT_NAMES.filter(n => n.toLowerCase().includes(query));
+            const filtered = prioritizeForUser(SLOT_NAMES, interaction.user.id).filter(n => n.toLowerCase().includes(query));
             await interaction.respond(filtered.slice(0, 25).map(n => ({ name: n, value: n })));
         }
     },
@@ -112,8 +113,8 @@ module.exports = {
 
         const slotEmote = SLOT_EMOTES[slotName] ? ` ${SLOT_EMOTES[slotName]}` : '';
         const roleLabel = role === 'received' ? 'Received by' : 'Sent from';
-        const typeSuffix = typeFilter ? ` — ${typeFilter} ${FLAG_EMOTES[typeFilter]}` : '';
-        const groupSuffix = groupFilter ? ` — ${groupFilter}` : '';
+        const typeSuffix = typeFilter ? ` - ${typeFilter} ${FLAG_EMOTES[typeFilter]}` : '';
+        const groupSuffix = groupFilter ? ` - ${groupFilter}` : '';
         const header = `## ${roleLabel} ${slotName}${slotEmote} - ${tfConfig?.name ?? 'All time'}${typeSuffix}${groupSuffix}`;
 
         if (entries.length === 0) {

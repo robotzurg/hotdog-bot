@@ -2,7 +2,7 @@ const { SlashCommandBuilder, InteractionContextType, ActionRowBuilder, ButtonBui
 const db = require('../db.js');
 const { SLOT_EMOTES } = require('../slots.js');
 const tracker = require('../tracker.js');
-const { PLAYER_SLOTS } = require('../players.js');
+const { PLAYER_SLOTS, prioritizeForUser } = require('../players.js');
 const archipelago = require('../archipelago.js');
 
 const ITEMS_PER_PAGE = 10;
@@ -28,7 +28,7 @@ module.exports = {
 
     async autocomplete(interaction) {
         const focusedValue = interaction.options.getFocused().toLowerCase();
-        const filtered = Object.keys(PLAYER_SLOTS).filter(name => name.toLowerCase().includes(focusedValue));
+        const filtered = prioritizeForUser(Object.keys(PLAYER_SLOTS), interaction.user.id).filter(name => name.toLowerCase().includes(focusedValue));
         await interaction.respond(filtered.slice(0, 25).map(name => ({ name, value: name })));
     },
 

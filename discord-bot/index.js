@@ -300,18 +300,25 @@ client.on('messageCreate', async message => {
 
         if (message.content.includes('!ask')) {
             messageOptions = [
+                // Yes answers
                 'Obviously yes, do you even need to ask?',
-                'Very possible... very possible indeed... perhaps consult with yul...',
                 'Yessir',
                 'Perchance, yes.',
-                'Wtf do you want me to say? I guess yes??????????? what an idiotic question you infantile pillock, bellend',
-                'Survey says... no, probably not.',
+                'Wtf do you want me to say? The answer is yes, but this is an idiotic question you infantile pillock, bellend',
+                'This is INCREDIBLY real and true. A truth nuke. Yes.'
+                'JEFFF!!!! LET ME OUT OF YOUR BASEMENT!!! JEFFFFFFF- Yes, I do believe this is true.'
+                // No answers
+                'Survey says... no, definitely not.',
                 'Absolutely NOT. The world would explode before that.',
                 'You should DIE for even asking that question, NO.',
                 'Your answer is destined in the stars, I can see it now..... no.',
                 'Nop',
+                'JEFFF!!!! I\'M SO HUNGRY I WANT FOOD!!! JEFFFFFFF- No, this is very much not true.',
+                // Person answers
                 'Nate will answer your question.',
                 'Snow will answer your question.',
+                'Jeff will answer your question.',
+                'Yul will answer your question.',
             ];
 
             await message.reply({ content: _.sample(messageOptions), allowedMentions: { repliedUser: false } });

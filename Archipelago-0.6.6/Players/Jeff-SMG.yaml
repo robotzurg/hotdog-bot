@@ -1,0 +1,355 @@
+﻿# Q. What is this file?
+# A. This file contains options which allow you to configure your multiworld experience while allowing
+#    others to play how they want as well.
+#
+# Q. How do I use it?
+# A. The options in this file are weighted. This means the higher number you assign to a value, the
+#    more chances you have for that option to be chosen. For example, an option like this:
+#
+#    map_shuffle:
+#      on: 5
+#      off: 15
+#
+#    Means you have 5 chances for map shuffle to occur, and 15 chances for map shuffle to be turned
+#    off.
+#
+# Q. I've never seen a file like this before. What characters am I allowed to use?
+# A. This is a .yaml file. You are allowed to use most characters.
+#    To test if your yaml is valid or not, you can use this website:
+#        http://www.yamllint.com/
+#    You can also verify that your Archipelago options are valid at this site:
+#        https://archipelago.gg/check
+
+# Your name in-game, limited to 16 characters.
+#     {player} will be replaced with the player's slot number.
+#     {PLAYER} will be replaced with the player's slot number, if that slot number is greater than 1.
+#     {number} will be replaced with the counter value of the name.
+#     {NUMBER} will be replaced with the counter value of the name, if the counter value is greater than 1.
+name: Jeff-SMG
+
+# Used to describe your yaml. Useful if you have multiple files.
+description: Default Super Mario Galaxy Template
+
+game: Super Mario Galaxy
+requires:
+  version: 0.6.7 # Version of Archipelago required for this yaml to work as expected.
+  game:
+    Super Mario Galaxy: 0.0.3 # Version of the world required for this yaml to work as expected.
+
+Super Mario Galaxy:
+  ################
+  # Game Options #
+  ################
+  death_link:
+    # When you die, everyone who enabled death link dies. Of course, the reverse is true too.
+    'false': 0
+    'true': 50
+
+  progression_balancing:
+    # A system that can move progression earlier, to try and prevent the player from getting stuck and bored early.
+    # 
+    # A lower setting means more getting stuck. A higher setting means less getting stuck.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 0
+    # Maximum value is 99
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-0-99: 0 # random value between 0 and 99
+    disabled: 50 # equivalent to 0
+    normal: 0 # equivalent to 50
+    extreme: 0 # equivalent to 99
+
+  accessibility:
+    # Set rules for reachability of your items/locations.
+    # 
+    # **Full:** ensure everything can be reached and acquired.
+    # 
+    # **Minimal:** ensure what is needed to reach your goal can be acquired.
+    full: 0
+    minimal: 50
+
+  ###################
+  # Extra Locations #
+  ###################
+  enable_purple_coin_stars:
+    # Add Purple Coin star locations. These will turn Purple Coin stars into locations, accessible before Final Bowser. If
+    # this option is off, Purple Coin stars will give nothing when completed.
+    'false': 50
+    'true': 0
+
+  #################
+  # Logic Options #
+  #################
+  stars_to_finish:
+    # This will set the number of stars required to reach the center of the universe.
+    # This will be capped at 103 stars if extra locations are not enabled.
+    #
+    # You can define additional values between the minimum and maximum values.
+    # Minimum value is 25
+    # Maximum value is 119
+    60: 50
+    random: 0
+    random-low: 0 # random value weighted towards lower values
+    random-high: 0 # random value weighted towards higher values
+    random-range-25-119: 0 # random value between 25 and 119
+
+  dome_shuffle:
+    # Shuffle Dome entrances
+    'false': 0
+    'true': 50
+
+  galaxy_shuffle:
+    # Determine what kinds of galaxies should be added to the shuffle pool. Leave empty to disable shuffling
+    # 
+    # Full: Any galaxy in any galaxy position
+    # 
+    # Dome Majors: Add Major galaxies to shuffle pool
+    # 
+    # Dome Minors: Add Minor galaxies to shuffle pool
+    # 
+    # Observatory Specials: Add Direct from Observatory galaxies to shuffle pool, such as Trials or Hungry Luma galaxies
+    # 
+    # Bosses: Add Boss galaxies to shuffle pool
+    ["Full"]
+
+  galaxy_shuffle_type:
+    # Choose how galaxies are shuffled between slots. Does nothing if no galaxies are randomized
+    # 
+    # By Type - Galaxies will only be shuffled between slots of the same kind. Major galaxies on major galaxies,
+    # Boss galaxies on Boss galaxies, Observatory Galaxies on observatory galaxies
+    # 
+    # Major Separately - Major galaxies will only be shuffled among themselves, but all other galaxies can go anywhere
+    # 
+    # Full - Any galaxy can go on any Galaxy slot
+    by_type: 0
+    major_separate: 0
+    full: 50
+
+  #############################
+  # Observatory Luma Behavior #
+  #############################
+  observatory_hungry_luma_behavior:
+    # Choose how Observatory Lumas' starbit counts are determined.
+    # 
+    # Vanilla - The counts remained unchanged from their original values
+    # 
+    # Choice - Hungry Luma starbit requirements will be set exactly, using the Starbit Luma Count option.
+    # 
+    # By Sphere - Counts are determined by placement in the multiworld, using Gateway Luma as the maximum. All hungry lumas
+    # logically require access to a Starbit farming area in this option.
+    # 
+    # Progressive Values Low - If a value for a hungry luma in Starbit Luma Counts are not higher than the last one, the
+    # number will be randomly rolled so that it is higher than the last luma. This option primarily enforces that counts are
+    # always increasing. This is capped at a max of 5000 and does skew towards that
+    # 
+    # Progressive Values High - The same as Progressive Counts Low but capped at 9999
+    vanilla: 50
+    choice: 0
+    by_sphere: 0
+    progressive_values_low: 0
+    progressive_values_high: 0
+
+  observatory_luma_counts:
+    # Determine how many star bits are required for each Hungry Luma in the observatory. Maximum is 9999
+    # 
+    # You are allowed to use the various random options directly next to the luma you want to be random, instead of a number
+    # Example:
+    #     "Dome 1 Hungry Luma": random
+    #     "Dome 1 Hungry Luma": random-range-1-500
+    # The range is between 0 and 9999
+    Dome 1 Hungry Luma: 400
+    Dome 2 Hungry Luma: 400
+    Dome 3 Hungry Luma: 600
+    Dome 4 Hungry Luma: 800
+    Dome 5 Hungry Luma: 1000
+    Dome 6 Hungry Luma: 1600
+    Gateway Hungry Luma: 1200
+
+  ################
+  # Dome Offsets #
+  ################
+  dome_one_counts:
+    # Set the star requirements for each galaxy in the Dome 1, which is the Terrace in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # The first orbit in Dome 1 will always have no star requirement.
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled. First Orbit is excluded, to ensure you have
+    # at least one world to start.
+    # 
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "Second Orbit": random
+    #     "Second Orbit": random-range-1-8
+    # The range is between 0 and 8
+    Fifth Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  dome_two_counts:
+    # Set the star requirements for each galaxy in the Dome 2, which is the Fountain in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled.
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "First Orbit": random
+    #     "First Orbit": random-range-1-10
+    # The range is between 0 and 10
+    Fifth Orbit: 0
+    First Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  dome_three_counts:
+    # Set the star requirements for each galaxy in the Dome 3, which is the Kitchen in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled.
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "First Orbit": random
+    #     "First Orbit": random-range-1-10
+    # The range is between 0 and 10
+    Fifth Orbit: 0
+    First Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  dome_four_counts:
+    # Set the star requirements for each galaxy in the Dome 4, which is the Bedroom in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled.
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "First Orbit": random
+    #     "First Orbit": random-range-1-10
+    # The range is between 0 and 10
+    Fifth Orbit: 0
+    First Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  dome_five_counts:
+    # Set the star requirements for each galaxy in the Dome 5, which is the Engine Room in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled.
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "First Orbit": random
+    #     "First Orbit": random-range-1-10
+    # The range is between 0 and 10
+    Fifth Orbit: 0
+    First Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  dome_six_counts:
+    # Set the star requirements for each galaxy in the Dome 6, which is the Garden in vanilla.
+    # Each number corresponds to how many more stars are needed than the last orbit,
+    # and will be capped based on an estimated number of available locations
+    # 
+    # These are based on each orbit in the dome, in case levels are shuffled.
+    # You are allowed to use the various random options directly next to the offset you want to be random, instead of a number
+    # Example:
+    #     "First Orbit": random
+    #     "First Orbit": random-range-1-20
+    # The range is between 0 and 20
+    First Orbit: 0
+    Fourth Orbit: 0
+    Second Orbit: 0
+    Third Orbit: 0
+
+  #############
+  # Cosmetics #
+  #############
+  mario_colors:
+    # Choose new colors for part of Mario's Outfit! (These will also be applied to Luigi)
+    # 4 pieces are changeable: 'Hat' , 'Overalls', 'Shoes', 'Gloves'
+    # 
+    # The following predetermined colors are available:
+    # "Red", "Orange", "Yellow", "Green", "Blue", "Purple", "Black", "Brown", "White", "Pink", "Gray"
+    # 
+    # Putting Random with any color will set all 4 pieces to a random color. If a piece of clothing is missing from the option,
+    # a random color will be chosen for it. (example Random: Green)
+    # If a given piece of clothing does not have a valid value or is not included at all, one will be chosen for you.
+    # Invalid colors other than the ones above will turn into a random color.
+    Gloves: White
+    Hat: Red
+    Overalls: Blue
+    Shoes: Brown
+
+  star_colors:
+    # If this option is enabled, each star in the Star Select screen will be colored according to the classification of
+    # the item on that star location. After it has been collected, the star will be clear
+    # 
+    # If the option is disabled, all stars will start clear and become colored according to item classification after
+    # clearing the stage.
+    'false': 0
+    'true': 50
+
+  hide_galaxy:
+    # Choose Galaxy visibility in domes
+    # 
+    # Visible - All galaxies will have a shadow silhouette represent the galaxy present and show star count required to open
+    # 
+    # Hide Minors - Minor Galaxies will appear as question mark blocks until opened for the first time. Majors will still
+    #     show a galaxy silhouette but minors will not show the star count required to open them.
+    # 
+    # Hide All - All Galaxies will appear as question mark blocks until opened for the first time. Neither will show how
+    #     many stars are required to open the galaxy.
+    visible: 0
+    hide_minors: 50
+    hide_all: 0
+
+  ###########################
+  # Item & Location Options #
+  ###########################
+  local_items:
+    # Forces these items to be in their native world.
+    []
+
+  non_local_items:
+    # Forces these items to be outside their native world.
+    []
+
+  start_inventory:
+    # Start with the specified amount of these items. Example: "Bomb: 1"
+    {}
+
+  start_hints:
+    # Start with these item's locations prefilled into the ``!hint`` command.
+    []
+
+  start_location_hints:
+    # Start with these locations and their item prefilled into the ``!hint`` command.
+    []
+
+  exclude_locations:
+    # Prevent these locations from having an important item.
+    []
+
+  priority_locations:
+    # Prevent these locations from having an unimportant item.
+    []
+
+  item_links:
+    # Share part of your item pool with other players.
+    []
+
+  plando_items:
+    # Generic items plando.
+    []
