@@ -305,8 +305,8 @@ client.on('messageCreate', async message => {
                 'Yessir',
                 'Perchance, yes.',
                 'Wtf do you want me to say? The answer is yes, but this is an idiotic question you infantile pillock, bellend',
-                'This is INCREDIBLY real and true. A truth nuke. Yes.'
-                'JEFFF!!!! LET ME OUT OF YOUR BASEMENT!!! JEFFFFFFF- Yes, I do believe this is true.'
+                'This is INCREDIBLY real and true. A truth nuke. Yes.',
+                'JEFFF!!!! LET ME OUT OF YOUR BASEMENT!!! JEFFFFFFF- Yes, I do believe this is true.',
                 // No answers
                 'Survey says... no, definitely not.',
                 'Absolutely NOT. The world would explode before that.',
