@@ -64,12 +64,13 @@ server_options:
   log_network: 0
 # Options for Generation
 generator:
-  # Location of your Enemizer CLI, available here: https://github.com/Ijwu/Enemizer/releases
-  enemizer_path: "EnemizerCLI/EnemizerCLI.Core"
   # Folder from which the player yaml files are pulled from
   player_files_path: "Players"
   # amount of players, 0 to infer from player files
   players: 0
+  # allow players to set an individual quantity for their yaml settings
+  # with 'false' any amounts from the players will be ignored and set to 1
+  allow_quantity: false
   # general weights file, within the stated player_files_path location
   # gets used if players is higher than the amount of per-player files found to fill remaining slots
   weights_file_path: "weights.yaml"
@@ -93,6 +94,7 @@ generator:
   panic_method: "swap"
   loglevel: "info"
   logtime: false
+  enemizer_path: "EnemizerCLI/EnemizerCLI.Core"
 sni_options:
   # Set this to your SNI folder location if you want the MultiClient to attempt an auto start, does nothing if not found
   sni_path: "SNI"
@@ -125,14 +127,15 @@ adventure_options:
   # Set this to true to display item received messages in EmuHawk
   display_msgs: true
 animal_well_settings:
-  # Choose the mode for the in-game tracker.
-  # 0 -> Disable the in-game tracker.
-  # 1 -> Only show checked locations, hide all others.
-  # 2 -> Show the in-game tracker with no logic.
-  # 3 -> Full in-game tracker, including logic.
   in_game_tracker: 3
+apworld_manager:
+  repositories:
+    https://raw.githubusercontent.com/silasary/apworlds/refs/heads/main/index.json: true
+  github_token: ""
+  show_after_dark: false
+  show_manuals: true
+  show_prereleases: false
 cuphead_options:
-  # Debug mode.
   debug: 0
 cv64_options:
   # File name of the CV64 US 1.0 rom
@@ -157,7 +160,6 @@ dkc3_options:
   # File name of the DKC3 US rom
   rom_file: "Donkey Kong Country 3 - Dixie Kong's Double Trouble! (USA) (En,Fr).sfc"
 dkc_options:
-  # File name of the Donkey Kong Country US v1.0 ROM
   rom_file: "Donkey Kong Country (USA).sfc"
 earthbound_options:
   # File name of the EarthBound US ROM
@@ -175,11 +177,18 @@ factorio_options:
   bridge_chat_out: true
 ffr_options:
   display_msgs: true
+ffx_options:
+  # Path to the user's FFX Poptracker Pack.
+  ut_poptracker_path: ""
+gl_options:
+  # The location of your Retroarch folder
+  retroarch_path: "None"
+  # File name of the GL US rom
+  rom_file: "Gauntlet Legends (U) [!].z64"
+  rom_start: true
 hades_options:
-  # Path to the StyxScribe install
   styx_scribe_path: "C:/Program Files/Steam/steamapps/common/Hades/StyxScribe.py"
 hitman_woa_options:
-  # The url on which the Peacock-Server is running. Leave it as "127.0.0.1" if the server is hosted on the same machine as the client.
   peacock_url: "127.0.0.1"
 hk_options:
   # Disallows the APMapMod from showing spoiler placements.
@@ -196,13 +205,10 @@ jakanddaxter_options:
   # more disruptive and challenging options, but may impact seed generation. Use at your own risk!
   enforce_friendly_options: true
 k64_options:
-  # File name of the K64 EN rom
   rom_file: "Kirby 64 - The Crystal Shards (USA).z64"
 kdl3_options:
-  # File name of the KDL3 JP or EN rom
   rom_file: "Kirby's Dream Land 3.sfc"
 kss_options:
-  # File name of the KSS JP or EN rom
   rom_file: "Kirby Super Star.sfc"
 ladx_options:
   # File name of the Link's Awakening DX rom
@@ -216,9 +222,10 @@ ladx_options:
   # BizHawk:
   # rom_start: "C:/BizHawk-2.9-win-x64/EmuHawk.exe --lua=data/lua/connector_ladx_bizhawk.lua"
   rom_start: true
-  # Gfxmod file, get it from upstream: https://github.com/daid/LADXR/tree/master/gfx
-  # Only .bin or .bdiff files
-  # The same directory will be checked for a matching text modification file
+  # Gfxmod file, select one from the `Archipelago/data/sprites/ladx/` folder,
+  # or make your own. You can generate a template here: https://ladx-gfx.3and3.dev/
+  # Only .bin or .bdiff files.
+  # Extended spritesheets from the upstream randomizer are not supported.
   gfx_mod_file: ""
 lhp2_settings:
   ut_pack_path: ""
@@ -229,7 +236,6 @@ lufia2ac_options:
   # File name of the US rom
   rom_file: "Lufia II - Rise of the Sinistrals (USA).sfc"
 mariomissing_options:
-  # File name of the Mario is Missing US ROM
   rom_file: "Mario Is Missing! (USA).sfc"
 megamix_options:
   # Path to the HMPDMM+'s game exe. Usually ends with "DivaMegaMix.exe"
@@ -239,14 +245,10 @@ megamix_options:
 messenger_settings:
   game_path: "TheMessenger.exe"
 minecraft_options:
-  # Path to local directory to install Java, Neo Forge, etc.
   server_directory: "Minecraft AP Server Directory"
   max_heap_size: "2G"
   min_heap_size: "1G"
-  # release channel, currently "release", or "beta"
-  # any games played on the "beta" channel have a high likelihood of no longer working on the "release" channel.
   release_channel: "release"
-  # Path to Java executable. If not set, will attempt to fall back to Java system installation.
   java: ""
 mlss_options:
   # File name of the MLSS US rom
@@ -273,12 +275,8 @@ oot_options:
   # Alternatively, a path to a program to open the .z64 file with
   rom_start: true
 oot_soh_options:
-  # Allows SoH players to enable the true_no_logic hidden option, which makes every region and logically accessible.
-  # Do not enable this if you are not ready to use /send, !getitem, or similar commands.
-  # Do not enable this if you don't trust the players using it to play responsibly.
   allow_true_no_logic: false
 pmd_eos_options:
-  # File name of the EoS EU rom
   rom_file: "POKEDUN_SORA_C2SP01_00.nds"
   rom_start: true
 pokemon_bw_settings:
@@ -286,26 +284,45 @@ pokemon_bw_settings:
   black_rom: "PokemonBlack.nds"
   # File name of your Pokémon White Version ROM
   white_rom: "PokemonWhite.nds"
+  # File name of your Pokémon Black or White Version ROM
+  dynamic_rom: "PokemonBWDynamic.nds"
   # Path to the user's Pokémon Black and White Poptracker Pack.
   ut_pack_path: ""
   # Toggles whether Encounter Plando is enabled for players in generation.
-  # If disabled, yamls that use Encounter Plando do not raise OptionErrors, but display a warning.
+  # If disabled, yamls that use Encounter Plando do not raise OptionErrors, but
+  # display a warning.
   enable_encounter_plando: true
-  # If enabled, files inside the rom that are changed as part of the patching process (except for base patches)
-  # will be dumped into a zip file next to the patched rom (for debug purposes).
+  # Toggles whether Stats Plando is enabled for players in generation.
+  # If disabled, yamls that use Stats Plando do not raise OptionErrors, but display
+  # a warning.
+  enable_stats_plando: true
+  # Toggles whether Move Data Plando is enabled for players in generation.
+  # If disabled, yamls that use Move Data Plando do not raise OptionErrors, but
+  # display a warning.
+  enable_move_data_plando: true
+  # If enabled, files inside the rom that are changed as part of the patching
+  # process (except for base patches) will be dumped into a zip file next to the
+  # patched rom (for debug purposes).
   dump_patched_files: false
-  # If enabled, the arm7 code file inside the rom gets expanded with dummy code. This is purely for testing
-  # purposes and will be deprecated later.
+  # Deprecated setting, originally used for testing purposes.
   enable_arm7_expansion_test: false
+  # If enabled, running a patch file for this game will also produce a text file
+  # containing all ingame text alongside the rom.
+  extract_text: false
+  # If enabled, various randomized data (e.g. trainer teams, base stats, levelup
+  # movesets, ...) are written to the spoiler log as well, but only if they are
+  # randomized or plando'd.
+  extended_spoiler: false
+  # This can be used to define certain settings that are used by plugins.
+  # The main apworld will ignore this setting entirely.
+  plugin_settings: {}
 pokemon_crystal_settings:
   rom_file: "Pokemon - Crystal Version (UE) [C][!].gbc"
 pokemon_emerald_settings:
   # File name of your English Pokemon Emerald ROM
   rom_file: "Pokemon - Emerald Version (USA, Europe).gba"
 pokemon_frlg_settings:
-  # File name of your English Pokémon FireRed ROM
   firered_rom_file: "Pokemon - FireRed Version (USA, Europe).gba"
-  # File name of your English Pokémon LeafGreen ROM
   leafgreen_rom_file: "Pokemon - LeafGreen Version (USA, Europe).gba"
 pokemon_platinum_settings:
   rom_file: "pokeplatinum.nds"
@@ -314,27 +331,18 @@ pokemon_rb_options:
   red_rom_file: "Pokemon Red (UE) [S][!].gb"
   blue_rom_file: "Pokemon Blue (UE) [S][!].gb"
 portal2_options:
-  # The file path of the extras.txt file (used to generate the menu in game)
-  menu_file: "C:/Program Files (x86)/Steam/steamapps/sourcemods/Portal2Archipelago/scripts/extras.txt"
   # The port set in the portal 2 launch options e.g. 3000
   default_portal2_port: 3000
+  menu_file: "C:/Program Files (x86)/Steam/steamapps/sourcemods/Portal2Archipelago/scripts/extras.txt"
 powerwashsimulator_options:
-  # Allow players to have the Percentsanity setting to be below 7%
   allow_percentsanity_below_7: false
-  # Allow players to enable Objectsanity
   allow_objectsanity: false
-  # Allow players to have local fill below the defined minimums
   allow_below_localfill_minimums: false
-  # Allow players to have less than 50% levels be required for level hunt, this can cause very large releases
   allow_potentially_excessive_releases: false
 psychonauts_options:
-  # Locate the Psychonauts root directory on your system.
-  # This is used by the Psychonauts client, so it knows where to send communication files to
   root_directory: "C:\\\\Program Files (x86)\\\\Steam\\\\steamapps\\\\common\\\\Psychonauts"
 rabi_ribi_options:
-  # The installation folder of the game.
   game_installation_path: "C:/Program Files (x86)/Steam/steamapps/common/Rabi-Ribi"
-  # The Poptracker pack for Rabi-Ribi.
   ut_pack_path: null
 saving_princess_settings:
   # Path to the game executable from which files are extracted
@@ -380,23 +388,33 @@ sc2_options:
     - 0.18975
     - 0.2415
     - 0.345
+silksong_options:
+  ut_pack_path: ""
 simpsonshitnrun.world_options:
-  # Path to SHARRandomizer.exe to auto-launch.
-  # Example: "C:/Program Files (x86)/Vivendi Universal Games/The Simpsons Hit & Run/AP/SHARRandomizerFrontend.exe"
   sharrandomizer: ""
-  # Path to Lucas' Mod Launcher.exe to auto-launch.
-  # Can't auto launch straight into running the mod saldy.
-  # Example: "C:/Program Files (x86)/Vivendi Universal Games/The Simpsons Hit & Run/Lucas Simpsons Hit & Run Mod Launcher.exe"
   lucas_launcher: ""
 sm_options:
   # File name of the v1.0 J rom
   rom_file: "Super Metroid (JU).sfc"
+# Various Super Mario Galaxy Settings
+smgalaxy.world_options:
+  # Locate your Super Mario Galaxy ISO
+  iso_file: "None"
+  # Various Emulator specific settings (such as Dolphin)
+  dolphin_settings:
+    # Emulator executable path. Automatically starts rom upon patching completion.
+    # If using Flatpak, specify the path here.
+    path: ""
+    # Additional arugments to be passed in when auto starting emulator.
+    additional_args: []
+    auto_start: true
+  # The name of the Dolphin process to connect to. Leave blank for system default.
+  dolphin_process_name: ""
 sml2_options:
   # File name of the Super Mario Land 2 1.0 ROM
   rom_file: "Super Mario Land 2 - 6 Golden Coins (USA, Europe).gb"
 sms_options:
   iso_file: "None"
-  # The name of the Dolphin process to connect to. Leave blank for system default.
   dolphin_process_name: ""
 smw_options:
   # File name of the SMW US rom
@@ -405,7 +423,6 @@ soe_options:
   # File name of the SoE US ROM
   rom_file: "Secret of Evermore (USA).sfc"
 sonic_rush_options:
-  # File name of the Sonic Rush USA rom
   rom_file: "SONICRUSH_USA.nds"
   rom_start: true
 stardew_valley_options:
@@ -415,20 +432,32 @@ stardew_valley_options:
   allow_perfection: true
   # Allow players to pick the option 'Bundle Price: Maximum'. If disallowed, it will be replaced with 'Very Expensive'
   allow_max_bundles: true
-  # Allow players to pick the option 'Entrance Randomization: Chaos'. If disallowed, it will be replaced with 'Buildings'
+  # Allow players to pick the option 'Entrance Randomizer Behavior: Chaos'. If disallowed, it will be turned off
   allow_chaos_er: false
+  # Allow players to pick the option 'Entrance Randomizer Behavior: Decoupled'. If disallowed, it will be turned off
+  allow_decoupled_er: false
+  # Allow players to pick the option 'Entrance Randomization: Overworld or Everywhere'. If disallowed, it will be replaced with 'Buildings'
+  allow_overworld_er: true
   # Allow players to pick the option 'Shipsanity: Everything'. If disallowed, it will be replaced with 'Full Shipment With Fish'
   allow_shipsanity_everything: true
   # Allow players to pick the option 'Hatsanity: Near Perfection OR Post Perfection'. If disallowed, it will be replaced with 'Difficult'
   allow_hatsanity_perfection: true
-  # Allow players to toggle on Custom logic flags. If disallowed, it will be disabled
+  # Allow players to pick the option 'Secretsanity: Difficult'. If disallowed, it will be removed
+  allow_secretsanity_difficult: true
+  # Allow players to pick the option 'Trap Difficulty: Hell OR Nightmare'. If disallowed, it will be reduced to 'Hard'
+  allow_hell_and_nightmare_traps: true
+  # Allow players to pick the option 'Trap Difficulty: Eldritch'. If disallowed, it will be reduced to 'Hard'
+  allow_eldritch_traps: false
+  # Allow players to toggle on Custom logic flags. If disallowed, all flags will be disabled
   allow_custom_logic: true
+  # Allow players to toggle on Data Randomization flags. If disallowed, all flags will be disabled
+  allow_data_randomization: true
+  # Allow players to toggle pick Data Randomization Behaviors 'Randomized' and above. If disallowed, it will be replaced with `Weighted Randomized`
+  allow_unbalanced_data_randomization_behavior: false
   # Allow players to enable Jojapocalypse. If disallowed, it will be disabled
   allow_jojapocalypse: false
 tcg_card_shop_simulator_options:
-  # This limits goals to a reasonable number and sets all excessive settings to local_fill or Excluded for better sync experiences.
   limit_checks_for_syncs: false
-  # Card Sanity adds pure randomness to card checks. This option disables this sanity in your multiworlds
   allow_card_sanity: true
 tloz_options:
   # File name of the Zelda 1
@@ -439,13 +468,26 @@ tloz_options:
   rom_start: true
   # Display message inside of Bizhawk
   display_msgs: true
+toystory2_options:
+  # Your Toy Story 2 (USA) PS1 disc image, for opening the game in BizHawk
+  # automatically (.cue, .chd, .m3u, .ccd, .iso or .bin).
+  disc_image: "Toy Story 2 (USA).cue"
+  # When you choose PS1 in the Toy Story 2 Client and BizHawk isn't connected,
+  # open BizHawk with the game, and start ts2.lua at the title screen, for you.
+  launch_bizhawk: true
+  # The Toy Story 2 PC game (toy2.exe), for playing the PC version: the
+  # client saves your room for it and starts it. Asked for the first time.
+  pc_game: "toy2.exe"
 tunic_options:
   # Disallows the TUNIC client from creating a local spoiler log.
   disable_local_spoiler: false
-  # Limits the impact of Grass Randomizer on the multiworld by disallowing local_fill percentages below 95.
-  limit_grass_rando: true
+  # Limits the impact of Grass Randomizer and other options that add large amounts of filler on the multiworld by disallowing local_fill percentages below 95.
+  limit_local_fill: true
   # Path to the user's TUNIC Poptracker Pack.
   ut_poptracker_path: ""
+  # Name of the TUNIC executable file.
+  game_path: "['Tunic.exe', 'Secret Legend.exe']"
+  limit_grass_rando: true
 universal_tracker:
   # Players folder for UT look for YAMLs
   player_files_path: "Players"
@@ -464,6 +506,30 @@ universal_tracker:
   enforce_deferred_entrances: "default"
   # Enable showing Glitched/yellow logic in tracker tab
   display_glitched_logic: false
+  # Enable saving which locations you've ignored and which items you've manually collected using the commands.
+  # These will be saved per seed and slot.
+  save_entered_commands: true
+  # Defines how entries on the tracker tab are grouped and sorted.
+  # Categories with the same value will be grouped together. Format is:
+  # "category1": priority1,
+  # "category2": priority2,
+  # etc.
+  # with each category on its own line and indented two spaces. Priority
+  # must be a positive number. The 'other' category will be used
+  # for all values you choose not to define. If 'other' is not given a
+  # priority, it will default to one more than the highest number given.
+  # Valid category names are: default, hinted, excluded, glitched,
+  # hinted_glitched, excluded_glitched, unconnected, and other.
+  sorting_priorities: {}
+  # Defines whether locations on the tracker tab are sorted by their
+  # location name, their region name, the label shown on the screen,
+  # or by the APWorld being tracked. Note that it is valid to sort by
+  # regions even if they aren't visible. If apworld is selected but the
+  # apworld doesn't define a custom sort method, label sorting is
+  # used instead. If include_location_name is set to false, region
+  # sorting will always be used.
+  # Valid sorting methods are: location, region, label, apworld.
+  sorting_method: "apworld"
 wargroove_options:
   # Locates the Wargroove root directory on your system.
   # This is used by the Wargroove client, so it knows where to send communication files to.
@@ -472,16 +538,11 @@ wargroove_options:
   # This is used by the Wargroove client, so it knows where to send mod and save files to.
   save_directory: "%APPDATA%"
 x2wotc_options:
-  # Path to your installation of XCOM 2, most likely ending in `/XCOM 2`
   game_path: "C:/Program Files (x86)/Steam/steamapps/common/XCOM 2"
 xenobladex_options:
   executable: "Cemu"
 yellowtaxi_options:
-  # Caps the percentage of Coinsanity coins that can be checks.
-  # Any players that set a Coinsanity percentage above this will have it lowered to this value.
   multiworld_coinsanity_percentage_cap: 100
-  # Caps the percentage of individual coins that can be anything other than filler in Multiworld games.
-  # 100% is thousands of coins even in the smallest game, so it's recommended to keep this low for most cases.
   multiworld_coinsanity_percentage_non_filler_cap: 5
 yoshisisland_options:
   # File name of the Yoshi's Island 1.0 US rom
@@ -489,6 +550,10 @@ yoshisisland_options:
 yugioh06_settings:
   # File name of your Yu-Gi-Oh 2006 ROM
   rom_file: "YuGiOh06.gba"
+# Settings for Yu-Gi-Oh! World Championship 2008.
+# Currently only includes the ROM file selection.
+yugioh_wc2008_settings:
+  rom_file: ""
 zillion_options:
   # File name of the Zillion US rom
   rom_file: "Zillion (UE) [!].sms"
