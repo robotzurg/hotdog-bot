@@ -11,7 +11,7 @@ const PLAYER_SLOTS = {
     'Jeff':   ['Jeff-LAND', 'Jeff-SJ', 'Jeff-SMG', 'Jeff-STAR', 'Jeff-TETRIS', 'Jeff-TT', 'JeffYacob-KTANE'],
     'Nate':   ['NateBO3', 'NateChess', 'NateFih', 'NateMarble', 'NateSpire'],
     'Vlad':   ['vlad-blue', 'vlad-ultra'],
-    'Yacob':  ['Yacob-BW', 'Yacob-DS2', 'Yacob-KH2', 'Yacob-SPIRE', 'Yacob-UCG', 'Yacob-YGO', 'JeffYacob-KTANE'],
+    'Yacob':  ['Yacob-BW', 'Yacob-DS', 'Yacob-KH2', 'Yacob-SPIRE', 'Yacob-UCG', 'Yacob-YGO', 'JeffYacob-KTANE'],
 };
 
 // Order matters: getPlayerForSlot returns the first prefix match, so the shared

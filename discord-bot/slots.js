@@ -55,7 +55,7 @@ const SLOT_EMOTES = {
 
     // --- Yacob ---
     'Yacob-BW':         '<:pkmnblack:1426636870363643995>',
-    'Yacob-DS2':        '<:ds2:1578526935485648997>',
+    'Yacob-DS':         '<:ds1:1578669426767827055>',
     'Yacob-KH2':        '<:kingdomhearts2:1423886593399455784>',
     'Yacob-SPIRE':      '<:slaythespire:1510055513193320449>',
     'Yacob-UCG':        '<:ucg:1559961869782093875>',
