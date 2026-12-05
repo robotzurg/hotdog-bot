@@ -9,14 +9,14 @@ Crab Champions:
   weapons_for_completion: 5
   melee_for_completion: 3
   ability_for_completion: 3
-  weapons_in_pool: 5
-  melee_in_pool: 3
-  abilities_in_pool: 3
+  weapons_in_pool: 12
+  melee_in_pool: 4
+  abilities_in_pool: 4
   starting_weapons: 0
   starting_melee: 0
   starting_abilities: 0
   equipment_check_mode: disabled
-  check_layout: island_number
+  check_layout: biome
   extra_rank_checks: none
   max_rank: sapphire
   minimize_run_checks: false
@@ -24,7 +24,7 @@ Crab Champions:
   starting_biome: random
   pickup_checks: true
   granted_item_checks: true
-  limit_pickups: 'off'
+  limit_pickups: pool_and_checks
   greed_item_mode: skip
   progressive_slots: false
   starting_perk_slots: 6

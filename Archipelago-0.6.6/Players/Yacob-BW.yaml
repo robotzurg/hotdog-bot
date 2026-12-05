@@ -967,7 +967,7 @@ Pokemon Black and White:
 
   start_inventory:
     # Start with the specified amount of these items. Example: {Bomb: 1, Arrow: 3}
-    {Parcel: 1, Dragon Skull: 1, Loot Sack: 1}
+    {Parcel: 1}
 
   start_inventory_from_pool:
     # Start with the specified amount of these items and don't place them in the world. Example: {Bomb: 1, Arrow: 3}
@@ -977,7 +977,7 @@ Pokemon Black and White:
 
   start_hints:
     # Start with these item's locations prefilled into the ``!hint`` command.
-    []
+    ["Dragon Skull"]
 
   start_location_hints:
     # Start with these locations and their item prefilled into the ``!hint`` command.
