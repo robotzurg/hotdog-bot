@@ -8,7 +8,10 @@ Request:   {"id": 1, "key": "conn-id", "slot": "AllRepo", "address": "archipelag
             "password": null, "yaml_dir": "/abs/path/to/Players/conn-id"}
            `key` namespaces the caches so several multiworlds can share one worker;
            `yaml_dir` is the folder UT generates the launch multiworld from.
-Response:  {"id": 1, "items": ["Region | Location", ...]}
+           Add "next_progression": true to also work out which items would unlock checks.
+Response:  {"id": 1, "items": ["Region | Location", ...], "go_mode": "yes" | "glitched" | "no" | null}
+           `go_mode` is whether the goal is in logic; null if the world's goal couldn't be evaluated.
+           With "next_progression", also "next": [{"name": "Item", "checks": 3, "goal": false}, ...]
            {"id": 1, "error": "..."}
 Invalidate: {"id": 2, "invalidate": "conn-id", "yaml_dir": "..."} -> {"id": 2, "items": []}
 Emitted once when worlds are loaded and requests can be served:
@@ -43,6 +46,7 @@ REUSE_LAUNCH_MW = os.environ.get("TRACKER_REUSE_LAUNCH_MW", "1") != "0"
 if "--nogui" not in sys.argv:
     sys.argv.insert(1, "--nogui")
 
+from BaseClasses import ItemClassification, LocationProgressType  # noqa: E402
 from worlds.tracker.TrackerClient import TrackerGameContext, server_loop  # noqa: E402
 from worlds.tracker.TrackerCore import TrackerCore, TrackerLogLineGroup  # noqa: E402
 
@@ -143,6 +147,60 @@ def _tolerant_sort_log_lines(self):
 TrackerCore.sort_log_lines = _tolerant_sort_log_lines
 
 
+def get_go_mode(multiworld, player_id, struct):
+    """Same check as the "Go mode" label in UT's GUI."""
+    try:
+        if multiworld.has_beaten_game(struct.state, player_id):
+            return "yes"
+        if struct.glitches_state and multiworld.has_beaten_game(struct.glitches_state, player_id):
+            return "glitched"
+        return "no"
+    except Exception as err:
+        print(f"[worker] go mode check failed ({type(err).__name__}: {err})", file=sys.stderr)
+        return None
+
+
+def find_next_progression(multiworld, player_id, base_state, missing_locations, hide_excluded):
+    """Structured version of tracker_addons' /next_progression, which can only log its results.
+
+    Tries one more of each progression item on a copy of the current state, and reports the ones
+    that put new checks (or the goal) in logic.
+    """
+    event_locations = [loc for loc in multiworld.get_locations(player_id) if not loc.address]
+
+    def count_checks(state):
+        return sum(1 for loc in multiworld.get_reachable_locations(state, player_id)
+                   if isinstance(loc.address, int) and loc.address in missing_locations
+                   and not (hide_excluded and loc.progress_type == LocationProgressType.EXCLUDED))
+
+    base_checks = count_checks(base_state)
+    already_go_mode = multiworld.has_beaten_game(base_state, player_id)
+    # Skip events, which can never be received: they have no code, or (e.g. ALttP's Triforce) sit on
+    # a location with no address
+    names = sorted({item.name for item in multiworld.get_items()
+                    if item.player == player_id and item.advancement and item.code is not None
+                    and (item.location is None or item.location.address)})
+
+    results = []
+    for name in names:
+        try:
+            item = multiworld.create_item(name, player_id)
+            item.classification |= ItemClassification.progression
+            state = base_state.copy()
+            state.collect(item, True)
+            state.sweep_for_advancements(locations=event_locations)
+            checks = count_checks(state) - base_checks
+            goal = not already_go_mode and multiworld.has_beaten_game(state, player_id)
+        except Exception as err:
+            print(f"[worker] couldn't try item {name} ({type(err).__name__}: {err})", file=sys.stderr)
+            continue
+        if checks > 0 or goal:
+            results.append({"name": name, "checks": checks, "goal": bool(goal)})
+
+    results.sort(key=lambda r: (not r["goal"], -r["checks"], r["name"]))
+    return results
+
+
 def send(payload):
     _protocol_out.write(json.dumps(payload) + "\n")
     _protocol_out.flush()
@@ -155,6 +213,8 @@ class WorkerContext(TrackerGameContext):
         super().__init__(*args, **kwargs)
         self.captured = None
         self.resolved_empty = False
+        self.go_mode = None
+        self.resolved = None  # arguments for find_next_progression
 
     # The worker logs in as real player slots, and must never send a DeathLink (or any Bounce) as
     # one. Drop Bounces at the send, beneath anything UT or a world's client code could call.
@@ -191,10 +251,16 @@ class WorkerContext(TrackerGameContext):
             # checks in logic right now. The placeholder UT returns before the
             # multiworld is ready has no collection state, so it can't land here.
             self.resolved_empty = True
+
+        core = self.tracker_core
+        if state is not None and state.state is not None and core.multiworld is not None:
+            self.go_mode = get_go_mode(core.multiworld, core.player_id, state)
+            self.resolved = (core.multiworld, core.player_id, state.state,
+                             set(core.missing_locations), core.hide_excluded)
         return state
 
 
-async def run_request(key, slot, address, password, yaml_dir):
+async def run_request(key, slot, address, password, yaml_dir, next_progression=False):
     bind_slot_cache((key, slot))
 
     ctx = WorkerContext(address, password, print_list=True)
@@ -235,11 +301,15 @@ async def run_request(key, slot, address, password, yaml_dir):
         if leftover:
             await asyncio.gather(*leftover, return_exceptions=True)
 
-    if ctx.captured is None:
-        if ctx.resolved_empty:
-            return []
+    if ctx.captured is None and not ctx.resolved_empty:
         raise RuntimeError(f"tracker produced no state for {slot}")
-    return ctx.captured
+
+    result = {"items": ctx.captured or [], "go_mode": ctx.go_mode}
+    if next_progression:
+        if ctx.resolved is None:
+            raise RuntimeError(f"tracker produced no state for {slot}")
+        result["next"] = find_next_progression(*ctx.resolved)
+    return result
 
 
 def main():
@@ -267,9 +337,10 @@ def main():
             continue
 
         try:
-            items = asyncio.run(run_request(
-                req.get("key", ""), req["slot"], req["address"], req.get("password"), req["yaml_dir"]))
-            send({"id": req_id, "items": items})
+            result = asyncio.run(run_request(
+                req.get("key", ""), req["slot"], req["address"], req.get("password"), req["yaml_dir"],
+                bool(req.get("next_progression"))))
+            send({"id": req_id, **result})
         except Exception as err:  # one bad slot must not kill the worker
             send({"id": req_id, "error": f"{type(err).__name__}: {err}"})
 

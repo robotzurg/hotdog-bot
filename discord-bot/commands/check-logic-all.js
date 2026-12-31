@@ -67,12 +67,12 @@ module.exports = {
         const trackerResults = await Promise.all(activeSlots.map(slot => tracker.runTrackerForSlot(slot, port, finishedGames)));
 
         const slotResults = Object.fromEntries(
-            trackerResults.map(({ slotName, items, hintedCount, error, untracked }) => {
+            trackerResults.map(({ slotName, items, hintedCount, goMode, error, untracked }) => {
                 const { checked, total } = cachedCounts[slotName] ?? { checked: 0, total: 0 };
                 // A failed lookup shows its error in place of the (empty) check list
                 const shownItems = error ? [`⚠️ Universal Tracker failed: ${error}`.slice(0, 500)]
                     : untracked ? ['Universal Tracker can\'t track logic for this slot.'] : items;
-                return [slotName, { items: shownItems, hintedCount, checked, total, error, untracked }];
+                return [slotName, { items: shownItems, hintedCount, goModeText: tracker.goModeLabel(goMode), checked, total, error, untracked }];
             })
         );
 
@@ -89,10 +89,10 @@ module.exports = {
                     continue;
                 }
                 const result = slotResults[slot] ?? { items: [], hintedCount: 0, checked: 0, total: 0 };
-                const { hintedCount, checked, total, error } = result;
+                const { hintedCount, goModeText, checked, total, error } = result;
                 const hintSuffix = hintedCount > 0 ? ` (${hintedCount} hinted)` : '';
                 const checkStr = total > 0 ? ` | ${checked}/${total} checks` : '';
-                lines.push(`- ${prefix}**${slot}**: ${error ? '⚠️ ' : ''}${logicStatus(result)}${hintSuffix}${checkStr}`);
+                lines.push(`- ${prefix}**${slot}**: ${error ? '⚠️ ' : ''}${logicStatus(result)}${hintSuffix}${checkStr}${goModeText ? ` | **${goModeText}**` : ''}`);
             }
             return lines.join('\n');
         };
@@ -103,14 +103,14 @@ module.exports = {
                 .setPlaceholder('Select a slot to view details...')
                 .addOptions(activeSlots.map(slot => {
                     const result = slotResults[slot] ?? { items: [], hintedCount: 0, checked: 0, total: 0 };
-                    const { hintedCount, checked, total } = result;
+                    const { hintedCount, goModeText, checked, total } = result;
                     const hintStr = hintedCount > 0 ? ` • ${hintedCount} hinted` : '';
                     const checkStr = total > 0 ? ` • ${checked}/${total} checks` : '';
                     const emoji = parseEmote(SLOT_EMOTES[slot]);
                     const option = new StringSelectMenuOptionBuilder()
                         .setLabel(slot)
                         .setValue(slot)
-                        .setDescription(`${logicStatus(result)}${hintStr}${checkStr}`.slice(0, 100))
+                        .setDescription(`${logicStatus(result)}${hintStr}${checkStr}${goModeText ? ` • ${goModeText}` : ''}`.slice(0, 100))
                         .setDefault(slot === selectedSlot);
                     if (emoji) option.setEmoji(emoji);
                     return option;
@@ -119,7 +119,7 @@ module.exports = {
         };
 
         const buildDetailContent = (slotName, page) => {
-            const { items, hintedCount, checked, total, error, untracked } = slotResults[slotName] ?? { items: [], hintedCount: 0, checked: 0, total: 0 };
+            const { items, hintedCount, goModeText, checked, total, error, untracked } = slotResults[slotName] ?? { items: [], hintedCount: 0, checked: 0, total: 0 };
             const totalPages = Math.max(1, Math.ceil(items.length / ITEMS_PER_PAGE));
             const start = page * ITEMS_PER_PAGE;
             const pageItems = items.slice(start, start + ITEMS_PER_PAGE);
@@ -134,6 +134,7 @@ module.exports = {
                 ].join('\n')
                 : [
                     `## In Logic Checks For ${slotName}${emote ? ` ${emote}` : ''}`,
+                    ...(goModeText ? [`**${goModeText}**`] : []),
                     ...pageItems,
                     `\n-# Page ${page + 1}/${totalPages} | **${error ? 0 : items.length}** In Logic${hintSuffix}${checkSuffix}`
                 ].join('\n');

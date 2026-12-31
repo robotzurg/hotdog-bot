@@ -76,14 +76,15 @@ module.exports = {
 
         const port = db.archipelago.get('server_port');
 
-        const { items, hintedCount, error } = await tracker.runTrackerForSlot(slotName, port, finishedGames);
+        const { items, hintedCount, goMode, error } = await tracker.runTrackerForSlot(slotName, port, finishedGames);
         if (error) {
             await interaction.editReply(`Universal Tracker failed for **${slotName}**: ${error}`.slice(0, 2000));
             return;
         }
 
         const emote = SLOT_EMOTES[slotName] ?? '';
-        const header = `## In Logic Checks For ${slotName}${emote ? ` ${emote}` : ''}`;
+        const goModeText = tracker.goModeLabel(goMode);
+        const header = `## In Logic Checks For ${slotName}${emote ? ` ${emote}` : ''}${goModeText ? `\n**${goModeText}**` : ''}`;
         const checks = items.length;
         const hintSuffix = hintedCount > 0 ? ` | **${hintedCount}** Hinted` : '';
         const totalPages = Math.max(1, Math.ceil(checks / ITEMS_PER_PAGE));

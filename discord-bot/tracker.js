@@ -25,6 +25,9 @@ const WORKER_KEY = 'main';
 // Generous: requests are served serially by the worker, so a late request in a
 // /check-logic-all batch waits behind the ones ahead of it.
 const REQUEST_TIMEOUT_MS = 300000;
+// Trying every progression item can be slow on big worlds. Stays under the 15 minutes Discord allows
+// for editing a deferred reply.
+const NEXT_PROGRESSION_TIMEOUT_MS = 600000;
 
 const hintRegex = /\((?:.+ for (.+)|Hinted Item for (.+)|Hinted)\)$/;
 
@@ -93,7 +96,7 @@ function startWorker() {
         pending.delete(msg.id);
         clearTimeout(entry.timer);
         if (msg.error) entry.reject(new Error(msg.error));
-        else entry.resolve(msg.items);
+        else entry.resolve(msg);
     });
 
     proc.stderr.on('data', logWorkerStderr);
@@ -131,7 +134,8 @@ function stop() {
     if (worker) worker.kill();
 }
 
-function requestItems(slotName, port) {
+// Resolves to the worker's whole response; see tracker_worker.py for its shape
+function requestSlot(slotName, port, extra = {}, timeoutMs = REQUEST_TIMEOUT_MS) {
     return new Promise((resolve, reject) => {
         let proc;
         try {
@@ -145,7 +149,7 @@ function requestItems(slotName, port) {
         const timer = setTimeout(() => {
             pending.delete(id);
             reject(new Error(`tracker request for ${slotName} timed out`));
-        }, REQUEST_TIMEOUT_MS);
+        }, timeoutMs);
 
         pending.set(id, { resolve, reject, timer });
         proc.stdin.write(`${JSON.stringify({
@@ -155,6 +159,7 @@ function requestItems(slotName, port) {
             address: `multiworld.gg:${port}`,
             password: null,
             yaml_dir: PLAYERS_DIR,
+            ...extra,
         })}\n`);
     });
 }
@@ -184,18 +189,36 @@ function processItems(rawItems, finishedGames = []) {
     return { items, hintedCount };
 }
 
-// Resolves to { slotName, items, hintedCount, error, untracked }; `error` is set if the lookup failed,
+// What to show for the worker's go_mode; '' when the slot isn't in go mode
+function goModeLabel(goMode) {
+    if (goMode === 'yes') return '✅ Go Mode';
+    if (goMode === 'glitched') return '🔰 Go Mode (OOL)';
+    return '';
+}
+
+// Resolves to { slotName, items, hintedCount, goMode, error, untracked }; `error` is set if the lookup failed,
 // `untracked` is set for slots UT can't track, which never reach the worker
 function runTrackerForSlot(slotName, port, finishedGames = []) {
     if (UNTRACKED_SLOTS.includes(slotName)) {
         return Promise.resolve({ slotName, items: [], hintedCount: 0, error: null, untracked: true });
     }
 
-    return requestItems(slotName, port)
-        .then(rawItems => ({ slotName, ...processItems([...new Set(rawItems)], finishedGames), error: null }))
+    return requestSlot(slotName, port)
+        .then(({ items, go_mode: goMode }) => ({ slotName, ...processItems([...new Set(items)], finishedGames), goMode, error: null }))
         .catch(err => {
             console.error(`[${slotName}] tracker error:`, err.message);
             return { slotName, items: [], hintedCount: 0, error: err.message };
+        });
+}
+
+// Resolves to { items: [{ name, checks, goal }], goMode, error }: the progression items that would
+// put new checks (or the goal) in logic if one more of them were received
+function runNextProgression(slotName, port) {
+    return requestSlot(slotName, port, { next_progression: true }, NEXT_PROGRESSION_TIMEOUT_MS)
+        .then(({ next, go_mode: goMode }) => ({ items: next, goMode, error: null }))
+        .catch(err => {
+            console.error(`[${slotName}] next progression error:`, err.message);
+            return { items: [], goMode: null, error: err.message };
         });
 }
 
@@ -205,4 +228,6 @@ module.exports = {
     stop,
     listYamls,
     runTrackerForSlot,
+    runNextProgression,
+    goModeLabel,
 };
